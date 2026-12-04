@@ -139,9 +139,19 @@ test('standalone docs, examples and browser bodies match their fragments',()=>{
  }
 });
 
-test('loading demo is registered for fetched examples and cleans up on completion',async t=>{
+test('loading indicator works on fetched examples and cleans up on completion',async t=>{
  const e=setup(t,'docs.html');e.w.document.querySelector('a[href="/examples.html"]').click();await waitFor(()=>e.w.document.querySelector('[receiver="demo6a"]'));
  const box=e.w.document.querySelector('[receiver="demo6a"]'),release=e.hold('/partials/demos/hello.html');
- const pending=e.w.talkDOM.send('demo6a get: /partials/demos/hello.html apply: inner loading: demo-loading');
- assert.equal(box.classList.contains('demo-loading'),true);release();await pending;assert.equal(box.classList.contains('demo-loading'),false);assert.ok(box.textContent.includes('Hello'));
+ const pending=new Promise(resolve=>box.addEventListener('talkdom:done',resolve,{once:true}));
+ e.button('button','Load with Indicator').click();
+ assert.equal(box.classList.contains('talkdom-loading'),true);release();await pending;assert.equal(box.classList.contains('talkdom-loading'),false);assert.ok(box.textContent.includes('Hello'));
+});
+
+test('the Forms reference lists the four released selectors', async t => {
+ const e=setup(t);
+ e.button('[data-category]','Forms').click();
+ await waitFor(()=>e.title()==='post:with:');
+ const items=[...e.w.document.querySelectorAll('[data-item]')].map(el=>el.textContent.trim());
+ assert.deepEqual(items,['post:with:','post:with:apply:','put:with:','put:with:apply:']);
+ for(const selector of items) assert.equal(typeof e.w.talkDOM.methods[selector],'function');
 });

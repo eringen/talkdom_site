@@ -1,7 +1,14 @@
 (function () {
 
   var WS = /\s+/;
-  var config = Object.assign({ trustedOrigins: [], includeCurrentURL: true, allowServerTriggers: true, strictApply: false }, window.talkDOMConfig);
+  var config = Object.assign({
+    trustedOrigins: [],
+    includeCurrentURL: true,
+    allowServerTriggers: true,
+    strictApply: false,
+    csrfMeta: "csrf-token",
+    csrfHeader: "X-CSRF-Token",
+  }, window.talkDOMConfig);
 
   // Parse "receiver keyword: arg keyword: arg" into structured message object.
   // Tokens ending with ":" are keywords, everything else fills args.
@@ -155,66 +162,167 @@
   }
 
   var csrfMeta = null;
+  var csrfMetaName = "";
+  var reads = new WeakMap();
+  var inflight = new WeakMap();
+  var pendingReads = new Set();
+
+  function abortReads() {
+    pendingReads.forEach(function (controller) { controller.abort(); });
+    pendingReads.clear();
+  }
 
   function csrfToken() {
-    // Cache the element reference; re-query only if not found yet or removed.
-    if (!csrfMeta || !csrfMeta.isConnected) {
-      csrfMeta = document.querySelector('meta[name="csrf-token"]');
+    var metaName = config.csrfMeta || "csrf-token";
+    // Cache the element reference; re-query if config changed, not found yet, or removed.
+    if (!csrfMeta || !csrfMeta.isConnected || csrfMetaName !== metaName) {
+      csrfMeta = null;
+      csrfMetaName = metaName;
+      var metas = document.getElementsByTagName("meta");
+      for (var i = 0; i < metas.length; i++) {
+        if (metas[i].getAttribute("name") === metaName) {
+          csrfMeta = metas[i];
+          break;
+        }
+      }
     }
     return csrfMeta ? csrfMeta.getAttribute("content") : "";
   }
 
+  function serializeForm(ref, submitter) {
+    var form = document.getElementById(ref);
+    if (!(form instanceof window.HTMLFormElement)) {
+      form = findReceivers(ref).find(function (el) { return el instanceof window.HTMLFormElement; });
+    }
+    if (!form) throw new TypeError("form not found: " + ref);
+
+    var fields = new FormData(form, submitter && submitter.form === form ? submitter : undefined);
+    var params = new URLSearchParams();
+    var lineBreaks = /\r\n|\r|\n/g;
+    fields.forEach(function (value, name) {
+      var text = typeof value === "string" ? value : value.name;
+      params.append(name.replace(lineBreaks, "\r\n"), text.replace(lineBreaks, "\r\n"));
+    });
+    return params.toString();
+  }
+
   // Perform a fetch with talkDOM headers. Returns a promise resolving to response text.
   // Fires server-triggered messages from X-TalkDOM-Trigger header if present.
-  function request(method, url, receiver) {
+  function request(method, url, receiver, el, body, contentType) {
     var origin = new URL(url, document.baseURI).origin;
     var trusted = origin === location.origin || config.trustedOrigins.indexOf(origin) !== -1;
     var headers = {
       "X-TalkDOM-Request": "true",
     };
+    if (contentType) headers["Content-Type"] = contentType;
     if (trusted && config.includeCurrentURL) headers["X-TalkDOM-Current-URL"] = location.href;
     if (receiver) {
       headers["X-TalkDOM-Receiver"] = receiver;
     }
     if (method !== "GET" && trusted) {
       var token = csrfToken();
-      if (token) headers["X-CSRF-Token"] = token;
+      if (token) headers[config.csrfHeader || "X-CSRF-Token"] = token;
       else console.warn("talkDOM: no CSRF token found for " + method + " " + url);
     }
-    return fetch(url, { method: method, headers: headers }).then(function (r) {
+    // Supersede reads per element, not per name: aliases and receiver groups
+    // must remain independent. Mutations are never cancelled by a later read.
+    var controller = method === "GET" ? new AbortController() : null;
+    if (controller) {
+      var previous = reads.get(el);
+      if (previous) previous.abort();
+      reads.set(el, controller);
+      pendingReads.add(controller);
+    }
+    if (el) {
+      var count = (inflight.get(el) || 0) + 1;
+      inflight.set(el, count);
+      if (el.classList) el.classList.add("talkdom-loading");
+      el.dispatchEvent(new CustomEvent("talkdom:start", {
+        bubbles: true,
+        detail: { receiver: receiver, method: method, url: url },
+      }));
+    }
+    function cleanup() {
+      if (el) {
+        var remaining = (inflight.get(el) || 1) - 1;
+        if (remaining <= 0) {
+          inflight.delete(el);
+          if (el.classList) el.classList.remove("talkdom-loading");
+        } else {
+          inflight.set(el, remaining);
+        }
+      }
+      if (!controller) return;
+      pendingReads.delete(controller);
+      if (reads.get(el) === controller) reads.delete(el);
+    }
+    var opts = { method: method, headers: headers, signal: controller ? controller.signal : undefined };
+    if (body !== undefined) opts.body = body;
+    var result;
+    try { result = fetch(url, opts); }
+    catch (err) { cleanup(); return Promise.reject(err); }
+    return Promise.resolve(result).then(function (r) {
       if (!r.ok) {
         console.error("talkDOM: " + method + " " + url + " " + r.status);
         return Promise.reject(r.status);
       }
       var trigger = r.headers.get("X-TalkDOM-Trigger");
       return r.text().then(function (text) {
+        // Fetch implementations can finish despite abort (or while reading the
+        // body). Check again before either applying content or firing triggers.
+        if (controller && (controller.signal.aborted || reads.get(el) !== controller)) {
+          throw new DOMException("Superseded request", "AbortError");
+        }
         if (trigger && config.allowServerTriggers) dispatchRaw(trigger);
         return text;
       });
     }, function (err) {
       console.error("talkDOM: " + method + " " + url + " failed", err);
       return Promise.reject(err);
-    });
+    }).finally(cleanup);
   }
 
   function recName(el) {
     return el.hasAttribute("receiver") ? receiverName(el) : "";
   }
 
+  var FORM_CT = "application/x-www-form-urlencoded;charset=UTF-8";
+  // Only built-in form methods receive the submitter. Extensions keep their usual arguments.
+  var submitMethods = new WeakMap();
+  function formMethod(verb, applyResponse) {
+    function submit(submitter, el, url, ref, op) {
+      var result = request(verb, url, recName(el), el, serializeForm(ref, submitter), FORM_CT);
+      if (!applyResponse) return result;
+      return result.then(function (text) { return apply(el, op, text); });
+    }
+    var method = submit.bind(null, null);
+    submitMethods.set(method, submit);
+    return method;
+  }
+
   // Built-in method table. Each method receives (el, ...args) from the parsed message.
   // Extensible via talkDOM.methods at runtime.
   const methods = {
-    "get:": function (el, url) { return request("GET", url, recName(el)); },
-    "post:": function (el, url) { return request("POST", url, recName(el)); },
-    "put:": function (el, url) { return request("PUT", url, recName(el)); },
-    "delete:": function (el, url) { return request("DELETE", url, recName(el)); },
+    "get:": function (el, url) { return request("GET", url, recName(el), el); },
+    "post:": function (el, url) { return request("POST", url, recName(el), el); },
+    "put:": function (el, url) { return request("PUT", url, recName(el), el); },
+    "delete:": function (el, url) { return request("DELETE", url, recName(el), el); },
+    "post:with:": formMethod("POST", false),
+    "put:with:": formMethod("PUT", false),
     "confirm:": function (el, message) { if (!confirm(message)) return Promise.reject("cancelled"); },
     "apply:": function (el, content, op) { return apply(el, op, content); },
     "text:": function (el, content) { return apply(el, "text", content); },
-    "get:apply:": function (el, url, op) { return request("GET", url, recName(el)).then(function (t) { return apply(el, op, t); }); },
-    "post:apply:": function (el, url, op) { return request("POST", url, recName(el)).then(function (t) { return apply(el, op, t); }); },
-    "put:apply:": function (el, url, op) { return request("PUT", url, recName(el)).then(function (t) { return apply(el, op, t); }); },
-    "delete:apply:": function (el, url, op) { return request("DELETE", url, recName(el)).then(function (t) { return apply(el, op, t); }); },
+    "clear:": function (el) { return apply(el, "inner", ""); },
+    "remove:": function (el) { el.remove(); },
+    "toggle:": function (el, cls) { if (cls) el.classList.toggle(cls); },
+    "add-class:": function (el, cls) { if (cls) el.classList.add(cls); },
+    "remove-class:": function (el, cls) { if (cls) el.classList.remove(cls); },
+    "get:apply:": function (el, url, op) { return request("GET", url, recName(el), el).then(function (t) { return apply(el, op, t); }); },
+    "post:apply:": function (el, url, op) { return request("POST", url, recName(el), el).then(function (t) { return apply(el, op, t); }); },
+    "put:apply:": function (el, url, op) { return request("PUT", url, recName(el), el).then(function (t) { return apply(el, op, t); }); },
+    "delete:apply:": function (el, url, op) { return request("DELETE", url, recName(el), el).then(function (t) { return apply(el, op, t); }); },
+    "post:with:apply:": formMethod("POST", true),
+    "put:with:apply:": formMethod("PUT", true),
   };
 
   var historyRegions = [];
@@ -241,6 +349,10 @@
     });
   }
 
+  function clearHistoryLoading(fragment) {
+    fragment.querySelectorAll(".talkdom-loading").forEach(function (el) { el.classList.remove("talkdom-loading"); });
+  }
+
   function historySnapshot() {
     ensureHistoryRegions();
     return historyRegions.map(function (region) {
@@ -250,6 +362,7 @@
       range.setEndBefore(region.end);
       var box = document.createElement("div");
       box.appendChild(range.cloneContents());
+      clearHistoryLoading(box);
       // Restoring navigation must not execute scripts from earlier responses.
       box.querySelectorAll("script").forEach(function (script) { script.remove(); });
       return box.innerHTML;
@@ -274,7 +387,9 @@
       range.setStartAfter(region.start);
       range.setEndBefore(region.end);
       range.deleteContents();
-      range.insertNode(range.createContextualFragment(html));
+      var fragment = range.createContextualFragment(html);
+      clearHistoryLoading(fragment);
+      range.insertNode(fragment);
     });
   }
 
@@ -294,6 +409,7 @@
 
   window.addEventListener("popstate", function (e) {
     navigation++;
+    abortReads();
     restoreHistory(e.state);
   });
 
@@ -312,7 +428,7 @@
   }
 
   // Shared delivery path for messages, polling, and plugin applies.
-  function deliver(el, selector, args, name, detailArgs) {
+  function deliver(el, selector, args, name, detailArgs, submitter) {
     var method = methods[selector];
     var detail = { receiver: name || receiverName(el), selector: selector, args: detailArgs || args, originalReceiver: el };
     var parent = el.parentNode;
@@ -331,13 +447,14 @@
     }
     var result;
     try {
-      result = method(el, ...args);
+      var submit = submitter && submitMethods.get(method);
+      result = submit ? submit(submitter, el, ...args) : method(el, ...args);
       if (result && typeof result.then === "function") return Promise.resolve(result).then(done, failed);
       return done(result);
     } catch (err) { return Promise.reject(err).catch(failed); }
   }
 
-  function send(msg, piped) {
+  function send(msg, piped, submitter) {
     var els = findReceivers(msg.receiver);
     if (els.length === 0) {
       console.error(msg.receiver + " not found");
@@ -348,24 +465,24 @@
       return;
     }
     var args = piped !== undefined ? [piped].concat(msg.args) : msg.args;
-    var results = els.map(function (el) { return deliver(el, msg.selector, args, msg.receiver, msg.args); });
+    var results = els.map(function (el) { return deliver(el, msg.selector, args, msg.receiver, msg.args, submitter); });
     return Promise.all(results).then(function (values) { return values[values.length - 1]; });
   }
 
-  function execute(raw, piped) {
-    try { return Promise.resolve(send(parseMessage(raw), piped)); }
+  function execute(raw, piped, submitter) {
+    try { return Promise.resolve(send(parseMessage(raw), piped, submitter)); }
     catch (err) { return Promise.reject(err); }
   }
 
   // Programmatic API: parse and execute a raw message string (supports pipes and semicolons).
   // Returns a promise that resolves when all chains complete.
-  function run(raw) {
+  function run(raw, submitter) {
     var trimmed;
     try { trimmed = raw.trim(); }
     catch (err) { return Promise.reject(err); }
     // Fast path: no pipes or semicolons (most common case).
     if (trimmed.indexOf(";") === -1 && trimmed.indexOf("|") === -1) {
-      return execute(trimmed).then(function (r) { return [r]; });
+      return execute(trimmed, undefined, submitter).then(function (r) { return [r]; });
     }
     // Semicolons split into independent chains that run in parallel.
     var chains = trimmed.split(";").map(function (chain) {
@@ -375,13 +492,13 @@
       // value is fed as the first argument to the next step.
       var steps = step.split("|").map(function (s) { return s.trim(); }).filter(Boolean);
       if (steps.length === 1) {
-        return execute(steps[0]);
+        return execute(steps[0], undefined, submitter);
       }
       // Reduce builds a promise chain: each step waits for the previous one,
       // then passes its resolved value (piped) into send().
       return steps.reduce(function (prev, step) {
         return Promise.resolve(prev).then(function (piped) {
-          return execute(step, piped);
+          return execute(step, piped, submitter);
         });
       }, undefined);
     });
@@ -390,21 +507,23 @@
   }
 
   // Fire-and-forget dispatch used by declarative senders and server triggers.
-  function dispatchRaw(raw) {
-    run(raw).catch(function (err) { console.warn("talkDOM:", err); });
+  function dispatchRaw(raw, submitter) {
+    run(raw, submitter).catch(function (err) { console.warn("talkDOM:", err); });
   }
 
-  // Entry point for a sender click: dispatch its message and optionally push URL.
-  function dispatch(senderEl) {
-    var raw = senderEl.getAttribute("sender");
-    if (!senderEl.hasAttribute("push-url")) { dispatchRaw(raw); return; }
+  // Entry point for a sender trigger: dispatch its message and optionally push URL.
+  function dispatch(senderEl, attr, submitter) {
+    var raw = senderEl.getAttribute(attr || "sender");
+    if (!raw) return;
+    if (!senderEl.hasAttribute("push-url")) { dispatchRaw(raw, submitter); return; }
     var url;
     var current = ++navigation;
+    abortReads();
     try {
       url = navigationURL(senderEl, raw);
       history.replaceState(historyState(), "", location.href);
     } catch (err) { console.warn("talkDOM: history", err); }
-    run(raw).then(function () {
+    run(raw, submitter).then(function () {
       if (current !== navigation || !url) return;
       if (url === location.href) history.replaceState(historyState(), "", url);
       else history.pushState(historyState(), "", url);
@@ -477,10 +596,24 @@
   // Global click handler: delegate to any element with a sender attribute.
   document.addEventListener("click", function (e) {
     const sender = e.target.closest("[sender]");
-    if (sender) {
+    if (sender && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey &&
+        e.button === 0 && !sender.hasAttribute("download") &&
+        (!sender.getAttribute("target") || sender.getAttribute("target") === "_self")) {
       e.preventDefault();
-      dispatch(sender);
+      dispatch(sender, "sender");
     }
+  });
+
+  // Event-specific sender delegation (dblclick, submit, change, input).
+  ["dblclick", "submit", "change", "input"].forEach(function (evName) {
+    var attr = "sender-" + evName;
+    document.addEventListener(evName, function (e) {
+      if (e.defaultPrevented) return;
+      var sender = e.target && e.target.closest ? e.target.closest("[" + attr + "]") : null;
+      if (!sender) return;
+      if (evName === "submit") e.preventDefault();
+      dispatch(sender, attr, evName === "submit" ? e.submitter : undefined);
+    });
   });
 
   restore();
@@ -495,7 +628,7 @@
   window.talkDOM = {
     config: config,
     methods: methods,
-    send: run,
+    send: function (raw) { return run(raw); },
     deliver: function (el, selector, args) {
       try { return Promise.resolve(deliver(el, selector, args)); }
       catch (err) { return Promise.reject(err); }

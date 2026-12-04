@@ -1,7 +1,5 @@
-<div class="p-6 space-y-6"><div><h2 class="text-2xl font-bold font-mono text-gray-100">get:apply:loading:</h2><span class="inline-block mt-1 px-2 py-0.5 text-xs uppercase tracking-widest font-semibold text-amber-400 bg-amber-400/10 rounded">Custom example · 0.5.0</span></div><div><p class="text-gray-300 leading-relaxed mb-3">This is a site-registered example, not a built-in keyword in talkDOM 0.5.0. Register it before using the sender below.</p></div><div><h3 class="text-sm font-semibold text-gray-500 mb-2">Example</h3><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>talkDOM.methods[&quot;get:apply:loading:&quot;] = function(el, url, op, cls) {
-  el.classList.add(cls);
-  return talkDOM.methods[&quot;get:apply:&quot;](el, url, op)
-    .finally(function() { el.classList.remove(cls); });
-};
-
-// sender=&quot;content get: /data apply: inner loading: is-loading&quot;</code></pre></div><ul class="list-disc list-inside text-sm text-gray-400 space-y-2"><li>Load registration in a normal script, not inside a fetched HTML fragment.</li><li>This example wraps the built-in combined GET method and removes the class on success or failure.</li></ul></div>
+<div class="p-6 space-y-6">
+  <h2 class="text-2xl font-bold font-mono text-gray-100">talkdom-loading</h2>
+  <p class="text-gray-300 leading-relaxed">The receiving element has this class while any of its requests are pending. Success, failure, and cancellation all release it. History restoration clears the temporary class.</p>
+  <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>[receiver="panel"].talkdom-loading { opacity: 0.5; }</code></pre>
+</div>

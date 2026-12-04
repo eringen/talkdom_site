@@ -1,20 +1,6 @@
 (function () {
   'use strict';
 
-  // Site examples register their extensions once, including after fragment navigation.
-  talkDOM.methods['toggle:'] = function (el, cls) { el.classList.toggle(cls); };
-  var loading = new WeakMap();
-  talkDOM.methods['get:apply:loading:'] = function (el, url, op, cls) {
-    var counts = loading.get(el) || new Map();
-    loading.set(el, counts);
-    counts.set(cls, (counts.get(cls) || 0) + 1);
-    el.classList.add(cls);
-    return talkDOM.methods['get:apply:'](el, url, op).finally(function () {
-      counts.set(cls, counts.get(cls) - 1);
-      if (!counts.get(cls)) { counts.delete(cls); el.classList.remove(cls); }
-    });
-  };
-
   var browsers = new Map();
   var selectedClasses = ['bg-amber-400/10', 'text-amber-400'];
   function select(root, selector, current) {

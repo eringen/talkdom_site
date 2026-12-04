@@ -32,7 +32,7 @@
     <div class="min-w-0 flex-1 max-w-3xl">
 
       <h1 class="text-4xl font-bold text-gray-100 mb-2">Documentation</h1>
-      <p class="text-gray-400 mb-12">Reference for talkDOM 0.5.0 · Released September 20, 2026.</p>
+      <p class="text-gray-400 mb-12">Reference for talkDOM 0.7.0 · Released December 4, 2026.</p>
 
       <!-- Installation -->
       <section id="installation" class="mb-16 scroll-mt-24">
@@ -41,10 +41,10 @@
 
         <h3 class="text-lg font-semibold text-gray-100 mb-2">CDN</h3>
         <p class="text-gray-300 mb-3">Add a single script tag. No build tools, no configuration.</p>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.5.0/dist/talkdom.min.js"&gt;&lt;/script&gt;</code></pre>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.7.0/dist/talkdom.min.js"&gt;&lt;/script&gt;</code></pre>
 
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">npm</h3>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>npm install talkdom@0.5.0</code></pre>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>npm install talkdom@0.7.0</code></pre>
 
 <p class="text-gray-300 leading-relaxed mb-3">The package contains classic browser scripts that expose <code>window.talkDOM</code>. It does not export a named ES module or Node API. Node 24.15+ is needed for development tooling, not browser usage.</p>
 
@@ -54,7 +54,7 @@
       <!-- Core Concepts -->
       <section id="core-concepts" class="mb-16 scroll-mt-24">
         <h2 class="text-2xl font-bold text-gray-100 mb-4">Core Concepts</h2>
-        <p class="text-gray-300 mb-4">talkDOM uses two HTML attributes to wire up interactions: <code class="text-amber-400">receiver</code> and <code class="text-amber-400">sender</code>.</p>
+        <p class="text-gray-300 mb-4">Name a target with <code class="text-amber-400">receiver</code> and bind a click with <code class="text-amber-400">sender</code>.</p>
 
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">Receivers</h3>
         <p class="text-gray-300 mb-3">A <code class="text-amber-400">receiver</code> attribute marks an element as a message target. The value is the receiver's name.</p>
@@ -63,7 +63,7 @@
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">Senders</h3>
         <p class="text-gray-300 mb-3">A <code class="text-amber-400">sender</code> attribute makes an element dispatch messages on click. Messages follow Smalltalk keyword syntax:</p>
         <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 mb-2"><code>receiver keyword: arg keyword: arg</code></pre>
-        <p class="text-gray-400 text-sm mb-4">The first word is the receiver name, followed by keyword-argument pairs.</p>
+        <p class="text-gray-400 text-sm mb-4">Bind other events with <code>sender-dblclick</code>, <code>sender-input</code>, <code>sender-change</code>, or <code>sender-submit</code>. These attributes can share an element. A native double-click also fires click events.</p>
 
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">Example</h3>
         <p class="text-gray-300 mb-3">Click the button to fetch <code class="text-amber-400">/page.html</code> and insert its content into the receiver:</p>
@@ -109,7 +109,7 @@
         <p class="text-gray-300 mb-3">Use the <code class="text-amber-400">accepts</code> attribute to restrict which operations a receiver allows:</p>
         <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;div receiver="output" accepts="text inner"&gt;&lt;/div&gt;</code></pre>
         <p class="text-gray-400 text-sm mt-2">This receiver will reject <code>append</code> and <code>outer</code> operations.</p>
-      <p class="text-gray-300 leading-relaxed mb-3">Use <code>notice text: Saved</code> for a literal text update. accepts uses whitespace-separated operation tokens; missing/empty values allow all supported operations. Invalid/denied applies emit error events. Set <code>talkDOM.config.strictApply = true</code> to reject them and stop pipes; legacy promises resolve by default.</p></section>
+      <p class="text-gray-300 leading-relaxed mb-3">Use <code>toggle:</code>, <code>add-class:</code>, or <code>remove-class:</code> with one class name. Use <code>clear:</code> to empty a receiver through an inner apply, or <code>remove:</code> to remove the element. Use <code>notice text: Saved</code> for a literal text update. accepts uses whitespace-separated operation tokens; missing/empty values allow all supported operations. Invalid/denied applies emit error events. Set <code>talkDOM.config.strictApply = true</code> to reject them and stop pipes; legacy promises resolve by default.</p></section>
 
       <!-- HTTP Methods -->
       <section id="http-methods" class="mb-16 scroll-mt-24">
@@ -221,7 +221,9 @@ delete: &rarr; DELETE request</code></pre>
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">CSRF Protection</h3>
         <p class="text-gray-300 mb-3">Same-origin or explicitly trusted POST, PUT, and DELETE requests automatically include an <code class="text-amber-400">X-CSRF-Token</code> header, read from a meta tag:</p>
         <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;meta name="csrf-token" content="your-token-here"&gt;</code></pre>
-      <p class="text-gray-300 leading-relaxed mb-3">Set startup configuration before loading core, or edit <code>talkDOM.config</code> later. trustedOrigins uses exact origins, without wildcards:</p><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>window.talkDOMConfig = {
+      <p class="text-gray-300 leading-relaxed mb-3">Use <code>csrfMeta</code> to choose the token meta name and <code>csrfHeader</code> to choose the outgoing header. Set startup configuration before loading core, or edit <code>talkDOM.config</code> later. trustedOrigins uses exact origins, without wildcards:</p><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>window.talkDOMConfig = {
+  csrfMeta: &quot;csrf-token&quot;,
+  csrfHeader: &quot;X-CSRF-Token&quot;,
   trustedOrigins: [&quot;https://api.example.com&quot;],
   includeCurrentURL: false,
   allowServerTriggers: false,
@@ -229,20 +231,19 @@ delete: &rarr; DELETE request</code></pre>
 };</code></pre><p class="text-gray-300 leading-relaxed mb-3">Current-page headers include query/fragment when enabled. Readable server-trigger responses are trusted commands by default, including cross-origin responses; disable allowServerTriggers when that is unsuitable.</p></section>
 
       <!-- Form Body -->
-      <section id="form-body" class="mb-16 scroll-mt-24"><h2 class="text-2xl font-bold text-gray-100 mb-4">Custom Form Requests</h2><p class="text-gray-300 leading-relaxed mb-3">Form body selectors are not built into 0.5.0. Register a custom method for payloads and use normal form validation before dispatch. This same-origin example sends FormData and applies a trusted response:</p><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>talkDOM.methods[&quot;submit:form:&quot;] = async function(el, url, selector) {
-  const form = document.querySelector(selector);
-  if (!form || !form.reportValidity()) throw new Error(&quot;Invalid form&quot;);
-  const target = new URL(url, document.baseURI);
-  if (target.origin !== location.origin) throw new Error(&quot;Same-origin URL required&quot;);
-  const token = document.querySelector(&#x27;meta[name=&quot;csrf-token&quot;]&#x27;)?.content;
-  const response = await fetch(target, {
-    method: &quot;POST&quot;, body: new FormData(form),
-    headers: token ? {&quot;X-CSRF-Token&quot;: token} : {}
-  });
-  if (!response.ok) throw new Error(&quot;HTTP &quot; + response.status);
-  return talkDOM.methods[&quot;apply:&quot;](el, await response.text(), &quot;inner&quot;);
-};
-// sender=&quot;result submit: /save form: #my-form&quot;</code></pre></section>
+      <section id="form-body" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-gray-100 mb-4">Submit a form</h2>
+        <p class="text-gray-300 leading-relaxed mb-3">Handle a button or keyboard submission with <code>sender-submit</code>. The browser validates the form and talkDOM prevents navigation. The receiver displays the server’s response.</p>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>&lt;form id="editor" action="/articles" method="post"
+      sender-submit="result post: /articles with: editor apply: text"&gt;
+  &lt;label&gt;Title &lt;input name="title" value="Draft"&gt;&lt;/label&gt;
+  &lt;button name="action" value="save"&gt;Save&lt;/button&gt;
+  &lt;button name="action" value="publish"&gt;Publish&lt;/button&gt;
+&lt;/form&gt;
+&lt;p receiver="result" role="status"&gt;&lt;/p&gt;</code></pre>
+        <p class="text-gray-300 leading-relaxed mb-3">Publish sends <code>title=Draft&amp;action=publish</code> as <code>application/x-www-form-urlencoded;charset=UTF-8</code>. Repeated fields keep their order, file inputs send filenames, and multiline fields use CRLF. A programmatic send has no clicked button.</p>
+        <p class="text-gray-300 leading-relaxed mb-3">Use a bare form ID or receiver name after <code>with:</code>. A matching form ID takes precedence over the first matching form receiver. Read the result with <code>post:with:</code> or <code>put:with:</code>, or add <code>apply:</code> to update a receiver. Form requests use the standard headers, server triggers, accepts, and persistence. <a class="text-amber-400" href="/examples.html#form-playground">Try the form playground</a>.</p>
+      </section>
 
       <!-- JSON Body -->
       <section id="json-body" class="mb-16 scroll-mt-24"><h2 class="text-2xl font-bold text-gray-100 mb-4">Custom JSON Requests</h2><p class="text-gray-300 leading-relaxed mb-3">Core methods do not serialize JSON. A custom method can accept a structured value through <code>talkDOM.deliver()</code>, avoiding message-string escaping:</p><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>talkDOM.methods[&quot;save-json:&quot;] = async function(el, payload) {
@@ -258,17 +259,16 @@ delete: &rarr; DELETE request</code></pre>
 await talkDOM.deliver(element, &quot;save-json:&quot;, [{name: &quot;example&quot;}]);</code></pre></section>
 
       <!-- Loading State -->
-      <section id="loading-state" class="mb-16 scroll-mt-24"><h2 class="text-2xl font-bold text-gray-100 mb-4">Custom Loading State</h2><p class="text-gray-300 leading-relaxed mb-3">Loading indicators are an application extension. This site registers the following example once in its shared script:</p><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>talkDOM.methods[&quot;get:apply:loading:&quot;] = function(el, url, op, cls) {
-  el.classList.add(cls);
-  return talkDOM.methods[&quot;get:apply:&quot;](el, url, op)
-    .finally(function() { el.classList.remove(cls); });
-};</code></pre><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>&lt;div receiver=&quot;content&quot;&gt;&lt;/div&gt;
-&lt;button sender=&quot;content get: /data apply: inner loading: is-loading&quot;&gt;Load&lt;/button&gt;</code></pre><p class="text-gray-300 leading-relaxed mb-3">Define the is-loading class in your CSS. The built-in method list does not include loading:.</p></section>
+      <section id="loading-state" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-gray-100 mb-4">Loading state</h2>
+        <p class="text-gray-300 leading-relaxed mb-3">Style <code>.talkdom-loading</code> on the receiving element. The class stays until its last request settles, including failures and cancellations. Back and Forward restore the content without reviving a busy indicator.</p>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>[receiver="result"].talkdom-loading { opacity: 0.5; }</code></pre>
+      </section>
 
       <!-- Lifecycle Events -->
       <section id="lifecycle-events" class="mb-16 scroll-mt-24">
         <h2 class="text-2xl font-bold text-gray-100 mb-4">Lifecycle Events</h2>
-        <p class="text-gray-300 mb-4">talkDOM dispatches custom events on receiver elements after operations complete:</p>
+        <p class="text-gray-300 mb-4">HTTP requests emit <code>talkdom:start</code> before fetching, with <code>{ receiver, method, url }</code> in the event detail. Completion and error events also bubble from the receiver.</p>
 
         <div class="space-y-4">
           <div class="bg-gray-900 border border-gray-700 rounded-lg p-4">
@@ -313,8 +313,8 @@ const elements = talkDOM.receivers(&quot;content&quot;);</code></pre></section>
       <section id="websocket" class="mb-16 scroll-mt-24">
         <h2 class="text-2xl font-bold text-gray-100 mb-4">WebSocket Plugin</h2>
         <p class="text-gray-300 mb-4">The optional WebSocket plugin adds server-push via WebSocket as an alternative to polling. Load it after the core library:</p>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 mb-6"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.5.0/dist/talkdom.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.5.0/dist/talkdom-ws.min.js"&gt;&lt;/script&gt;</code></pre>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 mb-6"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.7.0/dist/talkdom.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.7.0/dist/talkdom-ws.min.js"&gt;&lt;/script&gt;</code></pre>
 
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">Receiving</h3>
         <p class="text-gray-300 mb-3">Add <code class="text-amber-400">ws:</code> as the last keyword on a receiver with a WebSocket URL as its argument:</p>

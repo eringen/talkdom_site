@@ -1,2 +1,8 @@
-rsync -avz /Users/eringen/projects/talkdom_site/ hiredgun@eringen.com:/opt/talkdom_site/ --exclude node_modules --exclude .claude
-cd /opt/talkdom_site/ && npm install && npx tailwindcss -i css/input.css -o dist/tailwind.css --minify
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+make css-prod
+server=hiredgun@eringen.com
+stage=$(ssh "$server" 'mktemp -d /tmp/talkdom-site.XXXXXXXX')
+rsync -azR -- ./index.html ./docs.html ./examples.html ./browser.html ./talkdom.js ./site.js ./animation.js ./partials/ ./dist/tailwind.css "$server:$stage/"
+ssh -t "$server" "sudo rsync -rc --chown=www-data:www-data --chmod=D755,F644 '$stage/' /var/www/talkdom.org/"

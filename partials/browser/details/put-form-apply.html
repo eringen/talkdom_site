@@ -1,0 +1,10 @@
+<div class="p-6 space-y-6">
+  <h2 class="text-2xl font-bold font-mono text-gray-100">put:with:apply:</h2>
+  <p class="text-gray-300 leading-relaxed">Send a URL-encoded PUT request. Apply the response to the receiver.</p>
+  <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>&lt;form id="editor" sender-submit="result put: /article with: editor apply: text"&gt;
+  &lt;label&gt;Title &lt;input name="title" value="Draft"&gt;&lt;/label&gt;
+  &lt;button name="action" value="save"&gt;Save&lt;/button&gt;
+&lt;/form&gt;
+&lt;p receiver="result"&gt;&lt;/p&gt;</code></pre>
+  <p class="text-sm text-gray-400">with: takes a bare form ID or receiver name. A clicked submit button contributes its name and value.</p>
+</div>

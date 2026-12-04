@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="preview-token" content="demo">
+  <title>Form request preview</title>
+  <link rel="stylesheet" href="/dist/tailwind.css">
+  <script>
+    window.talkDOMConfig = { csrfMeta: 'preview-token', csrfHeader: 'X-Preview-Token' };
+    // The static playground echoes only its own endpoint, inside this frame.
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = function (url, options) {
+      if (url === '/articles' && options.method === 'POST') {
+        return Promise.resolve(new Response(options.method + ' ' + url + '\n' + options.body));
+      }
+      return nativeFetch(url, options);
+    };
+  </script>
+  <script src="/talkdom.js"></script>
+</head>
+<body class="bg-gray-950 text-gray-200 text-sm">
+  <form id="editor" sender-submit="result post: /articles with: editor apply: text" class="space-y-3">
+    <label class="block">Title
+      <input name="title" value="Draft" required class="block w-full mt-1 p-2 bg-gray-900 border border-gray-700 rounded"
+             sender-input="status text: Editing" sender-change="status text: Ready to submit">
+    </label>
+    <div class="flex gap-2">
+      <button name="action" value="save" class="px-4 py-2 rounded bg-amber-400 text-gray-950">Save</button>
+      <button name="action" value="publish" class="px-4 py-2 rounded border border-gray-700">Publish</button>
+    </div>
+  </form>
+  <p receiver="status" role="status" class="mt-2 text-gray-400"></p>
+  <pre receiver="result" accepts="text" role="status" class="mt-2 whitespace-pre-wrap break-all text-amber-400"></pre>
+</body>
+</html>
