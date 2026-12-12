@@ -1,0 +1,6 @@
+<div class="p-6 space-y-6">
+  <div><h2 class="text-2xl font-bold font-mono text-gray-100">morph-ignore</h2><span class="inline-block mt-1 px-2 py-0.5 text-xs uppercase tracking-widest font-semibold text-amber-400 bg-amber-400/10 rounded">Attribute · 0.8.0</span></div>
+  <p class="text-gray-300 leading-relaxed">Keep a client-managed widget untouched during morph updates.</p>
+  <div><h3 class="text-sm font-semibold text-gray-500 mb-2">Example</h3><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>&lt;div id=&quot;chart&quot; data-morph-ignore&gt;Client-managed chart&lt;/div&gt;</code></pre></div>
+  <ul class="list-disc list-inside text-sm text-gray-400 space-y-2"><li><code>morph-ignore</code> and <code>data-morph-ignore</code> are equivalent presence attributes.</li><li>An existing ignored element keeps its attributes and subtree. Your JavaScript owns subsequent updates and removal.</li><li>This is not an HTML sanitizer or access-control boundary.</li></ul>
+</div>

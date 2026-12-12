@@ -1,0 +1,7 @@
+<div class="p-6 space-y-6">
+  <div><h2 class="text-2xl font-bold font-mono text-gray-100">data-morph-key</h2><span class="inline-block mt-1 px-2 py-0.5 text-xs uppercase tracking-widest font-semibold text-amber-400 bg-amber-400/10 rounded">Attribute · 0.8.0</span></div>
+  <p class="text-gray-300 leading-relaxed">Give each record a stable key so sibling updates reuse the correct DOM node.</p>
+  <div><h3 class="text-sm font-semibold text-gray-500 mb-2">Example</h3><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>&lt;li data-morph-key=&quot;post-42&quot;&gt;A post&lt;/li&gt;
+&lt;li data-morph-key=&quot;post-91&quot;&gt;Another post&lt;/li&gt;</code></pre></div>
+  <ul class="list-disc list-inside text-sm text-gray-400 space-y-2"><li><code>data-morph-key</code> takes precedence over <code>id</code>. Keys match siblings of the same node type.</li><li>Keep keys unique among siblings and tied to record identity; do not use changing list positions.</li><li>Used by <code>morph</code>, <code>morph-outer</code>, and <code>talkDOM.morph()</code>.</li></ul>
+</div>

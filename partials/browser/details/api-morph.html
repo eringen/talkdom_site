@@ -1,0 +1,10 @@
+<div class="p-6 space-y-6">
+  <div><h2 class="text-2xl font-bold font-mono text-gray-100">talkDOM.morph()</h2><span class="inline-block mt-1 px-2 py-0.5 text-xs uppercase tracking-widest font-semibold text-amber-400 bg-amber-400/10 rounded">Programmatic API · 0.8.0</span></div>
+  <p class="text-gray-300 leading-relaxed">Synchronously morph an element from an HTML string.</p>
+  <div><h3 class="text-sm font-semibold text-gray-500 mb-2">Example</h3><pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>talkDOM.morph(element, html);        // Children
+talkDOM.morph(element, html, true);  // Element and children
+
+// For accepts, persistence and lifecycle events:
+await talkDOM.deliver(element, &quot;apply:&quot;, [html, &quot;morph&quot;]);</code></pre></div>
+  <ul class="list-disc list-inside text-sm text-gray-400 space-y-2"><li>The target must be an Element. The third argument chooses outer morphing; the return value is the HTML string after the sanitizer hook.</li><li>Keys, focus/selection, ignored subtrees, and <code>config.sanitize</code> work here too.</li><li>This direct DOM utility does not run delivery, <code>accepts</code>, persistence, or lifecycle events. Use <code>deliver()</code> for that contract.</li></ul>
+</div>

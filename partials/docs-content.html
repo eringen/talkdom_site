@@ -9,6 +9,7 @@
           <li><a href="#installation" class="text-gray-500 hover:text-gray-100 transition-colors">Installation</a></li>
           <li><a href="#core-concepts" class="text-gray-500 hover:text-gray-100 transition-colors">Core Concepts</a></li>
           <li><a href="#apply-operations" class="text-gray-500 hover:text-gray-100 transition-colors">Apply Operations</a></li>
+          <li><a href="#morphing" class="text-gray-500 hover:text-gray-100 transition-colors">DOM Morphing</a></li>
           <li><a href="#http-methods" class="text-gray-500 hover:text-gray-100 transition-colors">HTTP Methods</a></li>
           <li><a href="#message-composition" class="text-gray-500 hover:text-gray-100 transition-colors">Message Composition</a></li>
           <li><a href="#url-history" class="text-gray-500 hover:text-gray-100 transition-colors">URL History</a></li>
@@ -74,7 +75,7 @@
       <!-- Apply Operations -->
       <section id="apply-operations" class="mb-16 scroll-mt-24">
         <h2 class="text-2xl font-bold text-gray-100 mb-4">Apply Operations</h2>
-        <p class="text-gray-300 mb-4">The <code class="text-amber-400">apply:</code> keyword determines how fetched content is inserted into the receiver. Four modes are available:</p>
+        <p class="text-gray-300 mb-4">The <code class="text-amber-400">apply:</code> keyword determines how fetched content is inserted into the receiver. Six modes are available:</p>
 
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border border-gray-700 rounded-lg overflow-hidden">
@@ -101,6 +102,14 @@
                 <td class="px-4 py-3 font-mono text-amber-400">outer</td>
                 <td class="px-4 py-3 text-gray-300">Replaces the receiver element itself via <code>outerHTML</code></td>
               </tr>
+              <tr class="bg-gray-950">
+                <td class="px-4 py-3 font-mono text-amber-400">morph</td>
+                <td class="px-4 py-3 text-gray-300">Updates matching children in place</td>
+              </tr>
+              <tr class="bg-gray-950">
+                <td class="px-4 py-3 font-mono text-amber-400">morph-outer</td>
+                <td class="px-4 py-3 text-gray-300">Updates the receiver's attributes and children when the root tag matches</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -108,8 +117,32 @@
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">Restricting operations</h3>
         <p class="text-gray-300 mb-3">Use the <code class="text-amber-400">accepts</code> attribute to restrict which operations a receiver allows:</p>
         <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;div receiver="output" accepts="text inner"&gt;&lt;/div&gt;</code></pre>
-        <p class="text-gray-400 text-sm mt-2">This receiver will reject <code>append</code> and <code>outer</code> operations.</p>
+        <p class="text-gray-400 text-sm mt-2">This receiver rejects every operation except <code>text</code> and <code>inner</code>. Add <code>morph</code> or <code>morph-outer</code> explicitly when needed.</p>
       <p class="text-gray-300 leading-relaxed mb-3">Use <code>toggle:</code>, <code>add-class:</code>, or <code>remove-class:</code> with one class name. Use <code>clear:</code> to empty a receiver through an inner apply, or <code>remove:</code> to remove the element. Use <code>notice text: Saved</code> for a literal text update. accepts uses whitespace-separated operation tokens; missing/empty values allow all supported operations. Invalid/denied applies emit error events. Set <code>talkDOM.config.strictApply = true</code> to reject them and stop pipes; legacy promises resolve by default.</p></section>
+
+      <section id="morphing" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-gray-100 mb-4">DOM Morphing <span class="text-sm text-amber-400">New in 0.8.0</span></h2>
+        <p class="text-gray-300 mb-4">Use <code>morph</code> to update a receiver's children without replacing matching elements. Use <code>morph-outer</code> to update its own attributes and children too. A matching root tag keeps the receiver; incompatible outer markup replaces it.</p>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto mb-4"><code>&lt;ul receiver="feed" accepts="morph"&gt;
+  &lt;li data-morph-key="post-42"&gt;Original title&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button sender="feed get: /posts.html apply: morph"&gt;Refresh&lt;/button&gt;
+
+&lt;!-- /posts.html returns children with the same stable keys --&gt;
+&lt;li data-morph-key="post-42"&gt;Updated title&lt;/li&gt;</code></pre>
+        <ul class="list-disc list-inside text-gray-300 space-y-2 mb-4">
+          <li>Use stable <code>id</code> or <code>data-morph-key</code> values to match and reorder siblings. <code>data-morph-key</code> takes precedence. Different records need different keys.</li>
+          <li>Matching nodes retain event listeners. Surviving focused inputs keep focus and selection; unsaved typing is retained when the incoming default value has not changed. This does not preserve every form value unconditionally.</li>
+          <li><code>morph-ignore</code> or <code>data-morph-ignore</code> leaves an existing widget's attributes and subtree untouched. Use it only for content your JavaScript manages.</li>
+          <li>Morph operations work with <code>accepts</code>, <code>persist</code>, pipes, and WebSocket JSON envelopes.</li>
+        </ul>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto mb-4"><code>// Direct DOM utility; the third argument selects outer morphing.
+talkDOM.morph(element, html, false);
+
+// Use delivery for accepts/persist checks and lifecycle events.
+await talkDOM.deliver(element, "apply:", [html, "morph"]);</code></pre>
+        <p class="text-gray-400">Morphing uses trusted HTML by default. See <a href="#security" class="text-amber-400 underline">the sanitizer hook</a>, or <a href="/examples.html#morph-playground" class="text-amber-400 underline">try the live example</a>.</p>
+      </section>
 
       <!-- HTTP Methods -->
       <section id="http-methods" class="mb-16 scroll-mt-24">
@@ -174,14 +207,14 @@ delete: &rarr; DELETE request</code></pre>
         <p class="text-gray-300 mb-4">Add the <code class="text-amber-400">persist</code> attribute to a receiver to save its content to <code>localStorage</code>:</p>
         <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 mb-4"><code>&lt;div receiver="preferences" persist&gt;&lt;/div&gt;</code></pre>
         <p class="text-gray-300">Content is saved after successful apply operations and restored on startup. Outer swaps save the replacement markup. Storage failures warn without failing the DOM update; corrupt entries are ignored. Useful for user preferences, draft content, or UI state that should survive page refreshes.</p>
-      <p class="text-gray-300 leading-relaxed mb-3">Keys use <code>talkDOM:&lt;primary name&gt;</code>, shared across pages of the same origin. Storage is plain text; restored markup is trusted and does not recheck accepts. Do not persist secrets.</p></section>
+      <p class="text-gray-300 leading-relaxed mb-3">Keys use <code>talkDOM:&lt;primary name&gt;</code>, shared across pages of the same origin. Restoring content rechecks <code>accepts</code>; text restores use <code>textContent</code>, while HTML restores use the configured sanitizer hook. Storage is plain text. Do not persist secrets.</p></section>
 
       <!-- Server Triggers -->
       <section id="server-triggers" class="mb-16 scroll-mt-24">
         <h2 class="text-2xl font-bold text-gray-100 mb-4">Server Triggers</h2>
         <p class="text-gray-300 mb-4">Servers can fire client-side talkDOM messages by including the <code class="text-amber-400">X-TalkDOM-Trigger</code> response header:</p>
         <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 mb-4"><code>X-TalkDOM-Trigger: notifications get: /api/alerts apply: inner</code></pre>
-        <p class="text-gray-300 mb-3">When talkDOM receives a response with this header, it executes the message as if a sender had been clicked.</p>
+        <p class="text-gray-300 mb-3">Commands run only when both the request origin and final response origin are same-origin or listed in <code>talkDOM.config.trustedOrigins</code>. Redirects do not bypass that check. Nested trigger requests are capped at depth 8.</p>
 
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">CORS</h3>
         <p class="text-gray-300 mb-3">For cross-origin requests, the server must expose the header:</p>
@@ -345,7 +378,7 @@ const elements = talkDOM.receivers(&quot;content&quot;);</code></pre></section>
               <tr class="bg-gray-950">
                 <td class="px-4 py-3 font-mono text-amber-400">op</td>
                 <td class="px-4 py-3 text-gray-300">no</td>
-                <td class="px-4 py-3 text-gray-300"><code>inner</code> (default), <code>text</code>, <code>append</code>, <code>outer</code></td>
+                <td class="px-4 py-3 text-gray-300"><code>inner</code> (default), <code>text</code>, <code>append</code>, <code>outer</code>, <code>morph</code>, <code>morph-outer</code></td>
               </tr>
             </tbody>
           </table>
@@ -390,13 +423,20 @@ talkDOM.ws.send("ws://localhost:3000/live", { action: "subscribe" });
 talkDOM.ws.disconnect("ws://localhost:3000/live");
 
 talkDOM.ws.connections;      // { "ws://...": { state, receivers } }
-talkDOM.ws.maxConnections;   // default 16</code></pre>
+talkDOM.ws.maxConnections;   // default 16; accepts nonnegative integers</code></pre>
       </section>
 
       <!-- Security -->
       <section id="security" class="mb-16 scroll-mt-24">
         <h2 class="text-2xl font-bold text-gray-100 mb-4">Security</h2>
-        <p class="text-gray-300 mb-4">talkDOM does <strong>not</strong> sanitize HTML. You must ensure that server responses are safe before inserting them into the DOM.</p>
+        <p class="text-gray-300 mb-4">talkDOM does <strong>not</strong> sanitize HTML by default. Version 0.8.0 adds an optional sanitizer hook for HTML applies, direct morphing, and persisted HTML restoration. Supply your application's HTML sanitizer; returning unchanged HTML does not make it safe.</p>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto mb-4"><code>// Define sanitizeHTML with your application's HTML sanitizer first.
+talkDOM.config.sanitize = function (html, context) {
+  // context.op is the operation; context.element is the receiver.
+  return sanitizeHTML(html);
+};
+talkDOM.config.allowServerTriggers = false;</code></pre>
+        <p class="text-gray-300 mb-4">Disabling server triggers blocks HTTP trigger headers and raw WebSocket command strings. WebSocket JSON updates still work. HTTP requests accept only HTTP(S) URLs; opaque <code>null</code> origins are never trusted. Custom method lookup excludes inherited prototype properties.</p>
         <p class="text-gray-300 mb-4">CSRF tokens are automatically read from a <code class="text-amber-400">&lt;meta name="csrf-token"&gt;</code> tag and sent only to same-origin or explicitly trusted destinations on non-GET requests.</p>
         <p class="text-gray-300">Avoid storing sensitive data in receivers that use the <code class="text-amber-400">persist</code> attribute, as content is saved to <code>localStorage</code>.</p>
       </section>
