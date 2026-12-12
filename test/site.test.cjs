@@ -134,7 +134,7 @@ test('standalone page bodies match their fragments',()=>{
   const full=new JSDOM(read(page+'.html'));const fragment=read('partials/'+(page==='index'?'home':page)+'-content.html');
   const partial=new JSDOM('<!doctype html><body>'+fragment+'</body>');
   assert.equal(full.window.document.querySelector('main').innerHTML.trim(),partial.window.document.body.innerHTML.trim());
-  assert.equal(full.window.document.querySelector('script[src="/talkdom.js"]')!==null,true);
+  assert.equal(full.window.document.querySelector('script[src="/talkdom.js?v=0.8.0"]')!==null,true);
   assert.equal(full.window.document.querySelector('script[src="/site.js"]')!==null,true);
   full.window.close();
   partial.window.close();
