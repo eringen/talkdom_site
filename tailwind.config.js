@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./*.html", "./partials/**/*.html", "./site.js"],
-  safelist: ["bg-amber-400/20"],
+  safelist: ["bg-amber-400/20", "border-amber-400/60", "border-dashed"],
   theme: {
     extend: {
       colors: {
