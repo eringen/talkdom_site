@@ -76,10 +76,10 @@
     <article class="border border-gray-800 rounded-xl bg-gray-900/30 overflow-hidden">
       <div class="px-5 py-3.5 bg-gray-900/90 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2">
         <h3 class="text-sm font-semibold text-gray-100">Append Feed Entries &amp; Clear</h3>
-        <span class="font-mono text-[11px] rounded bg-gray-800 px-2 py-0.5 text-amber-300">apply: append &middot; clear</span>
+        <span class="font-mono text-[11px] rounded bg-gray-800 px-2 py-0.5 text-amber-300">apply: append &middot; clear:</span>
       </div>
       <div class="p-5 space-y-4">
-        <p class="text-sm text-gray-400"><code class="font-mono text-amber-400/80 text-xs">apply: append</code> adds new nodes without touching existing items or listeners. Mix different partials into the same feed, then wipe it with the built-in <code class="font-mono text-amber-400/80 text-xs">clear</code> method.</p>
+        <p class="text-sm text-gray-400"><code class="font-mono text-amber-400/80 text-xs">apply: append</code> adds new nodes without touching existing items or listeners. Mix different partials into the same feed, then wipe it with the built-in <code class="font-mono text-amber-400/80 text-xs">clear:</code> method.</p>
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-mono text-gray-500">
             <span>receiver="demo2"</span>
@@ -100,7 +100,7 @@
           <button sender="demo2 get: /partials/demos/counter.html apply: append" class="px-3.5 py-2 border border-gray-700 bg-gray-900 text-gray-300 rounded-md text-sm hover:bg-gray-800 transition-colors">
             Append Entry
           </button>
-          <button sender="demo2 clear" class="px-3.5 py-2 border border-gray-800 text-gray-400 rounded-md text-sm hover:text-gray-200 hover:border-gray-700 transition-colors">
+          <button sender="demo2 clear:" class="px-3.5 py-2 border border-gray-800 text-gray-400 rounded-md text-sm hover:text-gray-200 hover:border-gray-700 transition-colors">
             Clear Feed
           </button>
         </div>
@@ -112,7 +112,7 @@
 
 &lt;button sender="feed get: /partials/demos/entry-deploy.html apply: append"&gt;Append Deploy&lt;/button&gt;
 &lt;button sender="feed get: /partials/demos/entry-alert.html apply: append"&gt;Append Notice&lt;/button&gt;
-&lt;button sender="feed clear"&gt;Clear Feed&lt;/button&gt;</pre>
+&lt;button sender="feed clear:"&gt;Clear Feed&lt;/button&gt;</pre>
           </div>
         </details>
       </div>
@@ -295,7 +295,7 @@
           <button sender="demo7 confirm: Replace content? Are you sure? | demo7 get: /partials/demos/confirmed.html apply: inner" class="px-4 py-2 bg-amber-400 text-gray-950 rounded-md text-sm font-semibold hover:bg-amber-300 transition-colors">
             Confirm &amp; Load
           </button>
-          <button sender="demo7 confirm: Clear this panel? | demo7 clear" class="px-4 py-2 border border-gray-700 bg-gray-900 text-gray-200 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">
+          <button sender="demo7 confirm: Clear this panel? | demo7 clear:" class="px-4 py-2 border border-gray-700 bg-gray-900 text-gray-200 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">
             Confirm &amp; Clear
           </button>
           <button sender="demo7 text: Click a button and confirm to run the piped step. Canceling leaves this box untouched." class="px-3.5 py-2 border border-gray-800 text-gray-400 rounded-md text-sm hover:text-gray-200 hover:border-gray-700 transition-colors">
@@ -312,7 +312,7 @@
 &lt;/button&gt;
 
 &lt;!-- Alternative: confirm then clear or delete --&gt;
-&lt;button sender="demo7 confirm: Clear this panel? | demo7 clear"&gt;
+&lt;button sender="demo7 confirm: Clear this panel? | demo7 clear:"&gt;
   Confirm &amp; Clear
 &lt;/button&gt;</pre>
           </div>
