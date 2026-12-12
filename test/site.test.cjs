@@ -14,10 +14,14 @@ function setup(t, page='browser.html') {
  w.fetch = async (url, options={}) => {
   const pathname=new URL(url,w.location.href).pathname;
   calls.push(pathname);
-  const text = read(pathname.slice(1));
+  const fullPath = path.join(root, pathname.slice(1));
+  const exists = fs.existsSync(fullPath);
+  const text = exists ? read(pathname.slice(1)) : 'Not Found';
   const hold=delays.get(pathname); if(hold) await hold.promise;
+  const ok = exists && !failures.has(pathname);
+  const status = !exists ? 404 : (failures.has(pathname) ? 500 : 200);
   // Deliberately ignore AbortSignal to exercise stale-response guards too.
-  return {ok:!failures.has(pathname),status:failures.has(pathname)?500:200,headers:{get:()=>null},text:()=>Promise.resolve(text)};
+  return {ok,status,headers:{get:()=>null},text:()=>Promise.resolve(text)};
  };
  w.eval(read('talkdom.js')); w.eval(read('site.js'));
  t.after(async()=>{w.document.replaceChildren();await flush();w.close();assert.deepEqual(errors,[]);});
@@ -178,4 +182,82 @@ test('the Forms reference lists the four released selectors', async t => {
  const items=[...e.w.document.querySelectorAll('[data-item]')].map(el=>el.textContent.trim());
  assert.deepEqual(items,['post:with:','post:with:apply:','put:with:','put:with:apply:']);
  for(const selector of items) assert.equal(typeof e.w.talkDOM.methods[selector],'function');
+});
+
+test('example alternatives cover text vs html, append/clear, broadcast, and event senders', async t => {
+ const e=setup(t,'examples.html');
+ e.button('button','Load Raw Text (text)').click();
+ await waitFor(()=>e.w.document.querySelector('[receiver="demo1"]').textContent.includes('<div'));
+ assert.equal(e.w.document.querySelector('[receiver="demo1"] p'),null);
+ e.button('button','Load HTML (inner)').click();
+ await waitFor(()=>e.w.document.querySelector('[receiver="demo1"] p')?.textContent.includes('Hello from talkDOM!'));
+
+ e.button('button','Append Deploy').click();
+ await waitFor(()=>e.w.document.querySelector('[receiver="demo2"]').textContent.includes('Release v0.8.0'));
+ e.button('button','Append Notice').click();
+ await waitFor(()=>e.w.document.querySelector('[receiver="demo2"]').textContent.includes('Worker queue spike'));
+ e.button('button','Clear Feed').click();
+ assert.equal(e.w.document.querySelector('[receiver="demo2"]').children.length,0);
+
+ e.button('button','Broadcast to Both Badges').click();
+ const badges=[...e.w.document.querySelectorAll('[receiver="demo4-badge"]')].map(el=>el.textContent.trim());
+ assert.deepEqual(badges,['Broadcasted!','Broadcasted!']);
+
+ const input=e.w.document.querySelector('input[sender-input]');
+ input.dispatchEvent(new e.w.Event('input',{bubbles:true}));
+ assert.ok(e.w.document.querySelector('[receiver="demo-events"]').textContent.includes('sender-input'));
+ const select=e.w.document.querySelector('select[sender-change]');
+ select.dispatchEvent(new e.w.Event('change',{bubbles:true}));
+ assert.ok(e.w.document.querySelector('[receiver="demo-events"]').textContent.includes('sender-change'));
+ e.button('button','Double-click me').dispatchEvent(new e.w.MouseEvent('dblclick',{bubbles:true}));
+ assert.ok(e.w.document.querySelector('[receiver="demo-events"]').textContent.includes('sender-dblclick'));
+});
+
+test('inner morph status board keeps keyed row identity and ignored notes across snapshots', async t => {
+ const e=setup(t,'docs.html');
+ e.w.document.querySelector('a[href="/examples.html"]').click();
+ await waitFor(()=>e.w.document.querySelector('[receiver="morph-board"]'));
+ const board=e.w.document.querySelector('[receiver="morph-board"]');
+ const worker=board.querySelector('[data-morph-key="worker"]');
+ const notes=e.w.document.getElementById('board-notes');
+ notes.open=true;
+ e.button('button','Load Busy Snapshot').click();
+ await waitFor(()=>worker.textContent.includes('38 jobs'));
+ assert.equal(board.querySelector('ul li:first-child'),worker);
+ assert.equal(notes.open,true);
+ assert.ok(notes.textContent.includes('Local operator note'));
+ e.button('button','Load Healthy Snapshot').click();
+ await waitFor(()=>worker.textContent.includes('4 jobs'));
+ assert.equal(board.querySelector('ul li:nth-child(2)'),worker);
+ assert.equal(notes.open,true);
+});
+
+test('lifecycle log, accepts guard, persist reset, and programmatic alternatives work', async t => {
+ const e=setup(t,'examples.html');
+ e.button('button','Load with Indicator').click();
+ await waitFor(()=>e.w.document.querySelector('[data-event-log="demo6a"]').textContent.includes('talkdom:done'));
+ assert.ok(e.w.document.querySelector('[data-event-log="demo6a"]').textContent.includes('talkdom:start'));
+ e.button('button','Trigger 404 Error').click();
+ await waitFor(()=>e.w.document.querySelector('[data-event-log="demo6a"]').textContent.includes('talkdom:error'));
+ e.button('button','Clear log').click();
+ assert.ok(e.w.document.querySelector('[data-event-log="demo6a"] [data-event-empty]'));
+
+ e.button('button','Try HTML as Text').click();
+ const demo9=e.w.document.querySelector('[receiver="demo9"]');
+ assert.equal(demo9.textContent.trim(),'<b>Literal tags stay escaped</b>');
+ assert.equal(demo9.querySelector('b'),null);
+ e.button('button','Try Blocked HTML (inner)').click();
+ await flush();await flush();
+ assert.equal(demo9.textContent.trim(),'<b>Literal tags stay escaped</b>');
+
+ e.button('button','Choose system').click();
+ assert.equal(JSON.parse(e.w.localStorage.getItem('talkDOM:demo10')).content,'Preference saved as system');
+ e.button('button','Clear Saved').click();
+ assert.equal(e.w.localStorage.getItem('talkDOM:demo10'),null);
+ assert.equal(e.w.document.querySelector('[receiver="demo10"]').textContent.trim(),'No preference selected yet.');
+
+ e.w.eval(e.button('button','talkDOM.deliver()').getAttribute('onclick'));
+ await waitFor(()=>e.w.document.querySelector('[receiver="demo8"]').textContent.includes('colons : pipes | semicolons ;'));
+ e.w.eval(e.button('button','talkDOM.morph()').getAttribute('onclick'));
+ await waitFor(()=>e.w.document.querySelector('[receiver="demo8"]').textContent.includes('talkDOM.morph()'));
 });
