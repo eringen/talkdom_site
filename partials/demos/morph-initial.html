@@ -1,0 +1,25 @@
+<form id="morph-form" receiver="morph-demo" accepts="morph-outer" sender-submit="morph-demo get: /partials/demos/morph.html apply: morph-outer" class="space-y-4">
+<div class="space-y-2">
+  <label for="morph-draft" class="flex items-center justify-between gap-2 text-sm font-medium text-gray-300">
+    <span>Your draft</span>
+    <span class="rounded-full bg-gray-800 px-2.5 py-0.5 text-[11px] font-mono text-gray-400">State: Initial (Alpha first)</span>
+  </label>
+  <input id="morph-draft" name="draft" value="My draft" autocomplete="off" class="w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 focus:border-amber-400 focus:outline-none"/>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="submit" class="px-4 py-2 bg-amber-400 text-gray-950 rounded-md text-sm font-semibold hover:bg-amber-300 transition-colors">Refresh cards</button>
+    <button type="button" sender="morph-demo get: /partials/demos/morph-initial.html apply: morph-outer" class="px-3.5 py-2 border border-gray-700 bg-gray-900 text-gray-200 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">Reset order</button>
+  </div>
+  <p class="text-xs text-gray-500">Keyboard shortcut: press Enter while focused in the input. Clicking a button moves focus; unfocused fields accept the response value.</p>
+</div>
+<ul id="morph-cards" class="space-y-2 text-sm text-gray-300">
+  <li data-morph-key="alpha" class="flex items-center justify-between gap-3 rounded-md border border-gray-700 bg-gray-900/50 p-3">
+    <span><strong class="text-gray-200">Alpha</strong> — original</span>
+    <span class="font-mono text-[11px] text-gray-500">key="alpha"</span>
+  </li>
+  <li data-morph-key="beta" class="flex items-center justify-between gap-3 rounded-md border border-gray-700 bg-gray-900/50 p-3">
+    <span><strong class="text-gray-200">Beta</strong> — original</span>
+    <span class="font-mono text-[11px] text-gray-500">key="beta"</span>
+  </li>
+</ul>
+<details id="morph-widget"><summary>Server notes</summary><p>The ignored widget keeps its client state instead.</p></details>
+</form>

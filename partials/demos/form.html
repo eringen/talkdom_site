@@ -3,34 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="preview-token" content="demo">
+  <meta name="preview-token" content="demo-csrf-token">
   <title>Form request preview</title>
-  <link rel="stylesheet" href="/dist/tailwind.css">
+  <link rel="stylesheet" href="/dist/tailwind.css?v=0.8.0">
   <script>
     window.talkDOMConfig = { csrfMeta: 'preview-token', csrfHeader: 'X-Preview-Token' };
-    // The static playground echoes only its own endpoint, inside this frame.
+    // The static playground echoes only its own endpoints inside this isolated frame.
     const nativeFetch = window.fetch.bind(window);
     window.fetch = function (url, options) {
-      if (url === '/articles' && options.method === 'POST') {
-        return Promise.resolve(new Response(options.method + ' ' + url + '\n' + options.body));
+      if ((url === '/articles' && options.method === 'POST') || (url === '/articles/42' && options.method === 'PUT')) {
+        const hdrs = options.headers || {};
+        const token = hdrs['X-Preview-Token'] || '';
+        const receiver = hdrs['X-TalkDOM-Receiver'] || '';
+        const out = [
+          options.method + ' ' + url,
+          'X-Preview-Token: ' + token,
+          'X-TalkDOM-Receiver: ' + receiver,
+          'Body: ' + options.body
+        ].join('\n');
+        return Promise.resolve(new Response(out));
       }
       return nativeFetch(url, options);
     };
   </script>
-  <script src="/talkdom.js"></script>
+  <script src="/talkdom.js?v=0.8.0"></script>
 </head>
-<body class="bg-gray-950 text-gray-200 text-sm">
+<body class="bg-gray-950 text-gray-200 text-sm p-1">
   <form id="editor" sender-submit="result post: /articles with: editor apply: text" class="space-y-3">
-    <label class="block">Title
-      <input name="title" value="Draft" required class="block w-full mt-1 p-2 bg-gray-900 border border-gray-700 rounded"
-             sender-input="status text: Editing" sender-change="status text: Ready to submit">
-    </label>
-    <div class="flex gap-2">
-      <button name="action" value="save" class="px-4 py-2 rounded bg-amber-400 text-gray-950">Save</button>
-      <button name="action" value="publish" class="px-4 py-2 rounded border border-gray-700">Publish</button>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <label class="block text-xs text-gray-400">Title
+        <input name="title" value="Draft" required class="block w-full mt-1 px-3 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm text-gray-100 focus:border-amber-400 focus:outline-none"
+               sender-input="status text: Typing title..." sender-change="status text: Ready to submit">
+      </label>
+      <label class="block text-xs text-gray-400">Visibility
+        <select name="visibility" class="block w-full mt-1 px-3 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm text-gray-100 focus:border-amber-400 focus:outline-none"
+                sender-change="status text: Visibility changed">
+          <option value="public">Public</option>
+          <option value="private">Private</option>
+        </select>
+      </label>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button name="action" value="save" class="px-3.5 py-2 rounded-md bg-amber-400 text-gray-950 text-xs font-semibold hover:bg-amber-300 transition-colors">Save (POST)</button>
+      <button name="action" value="publish" class="px-3.5 py-2 rounded-md border border-gray-700 bg-gray-900 text-gray-200 text-xs font-semibold hover:bg-gray-800 transition-colors">Publish (POST)</button>
+      <button type="button" sender="result put: /articles/42 with: editor apply: text" class="px-3.5 py-2 rounded-md border border-sky-500/40 bg-sky-500/10 text-sky-300 text-xs font-semibold hover:bg-sky-500/20 transition-colors">Update #42 (PUT)</button>
+      <span receiver="status" role="status" class="ml-auto text-xs text-gray-400">Idle</span>
     </div>
   </form>
-  <p receiver="status" role="status" class="mt-2 text-gray-400"></p>
-  <pre receiver="result" accepts="text" role="status" class="mt-2 whitespace-pre-wrap break-all text-amber-400"></pre>
+  <div class="mt-3 rounded-md border border-gray-800 bg-gray-900/70 p-3">
+    <div class="text-[11px] font-mono uppercase tracking-wider text-gray-500 mb-1">Echoed Request</div>
+    <pre receiver="result" accepts="text" role="status" class="whitespace-pre-wrap break-all font-mono text-xs text-amber-300 min-h-[3.5rem]">Submit the form or click Update #42 to inspect the serialized request...</pre>
+  </div>
 </body>
 </html>
