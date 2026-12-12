@@ -261,3 +261,22 @@ test('lifecycle log, accepts guard, persist reset, and programmatic alternatives
  e.w.eval(e.button('button','talkDOM.morph()').getAttribute('onclick'));
  await waitFor(()=>e.w.document.querySelector('[receiver="demo8"]').textContent.includes('talkDOM.morph()'));
 });
+
+test('toggle background wins CSS cascade and morphing is featured first', async t => {
+ const e=setup(t,'examples.html');
+ assert.equal(e.w.document.querySelector('main section')?.id,'sec-morph');
+ const box=e.w.document.querySelector('[receiver="demo5"]');
+ assert.ok(box.classList.contains('demo-stage'));
+ assert.equal([...box.classList].some(c=>c.startsWith('bg-gray-')||c.startsWith('border-gray-')),false);
+ const btn=e.button('button','Toggle Background');
+ btn.click();
+ assert.equal(box.classList.contains('bg-amber-400/20'),true);
+ btn.dispatchEvent(new e.w.MouseEvent('dblclick',{bubbles:true}));
+ assert.equal(box.classList.contains('bg-amber-400/20'),false);
+ const css=read('dist/tailwind.css');
+ const base=css.indexOf('.demo-stage');
+ assert.ok(base>=0);
+ for(const cls of ['.border-dashed','.border-amber-400\\/60','.bg-amber-400\\/20']) {
+  assert.ok(css.indexOf(cls)>base, cls+' must follow .demo-stage in dist/tailwind.css');
+ }
+});
