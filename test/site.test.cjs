@@ -129,14 +129,38 @@ test('new examples cover text safety, persistence, and outer swaps',async t=>{
  assert.ok(e.w.document.querySelector('button[sender^="demo11 "]'));
 });
 
-test('standalone docs, examples and browser bodies match their fragments',()=>{
- for(const page of ['browser','docs','examples']) {
-  const full=new JSDOM(read(page+'.html'));const fragment=read('partials/'+page+'-content.html');
-  assert.equal(full.window.document.querySelector('main').innerHTML.trim(),new JSDOM(fragment).window.document.body.innerHTML.trim());
+test('standalone page bodies match their fragments',()=>{
+ for(const page of ['index','browser','docs','examples']) {
+  const full=new JSDOM(read(page+'.html'));const fragment=read('partials/'+(page==='index'?'home':page)+'-content.html');
+  const partial=new JSDOM('<!doctype html><body>'+fragment+'</body>');
+  assert.equal(full.window.document.querySelector('main').innerHTML.trim(),partial.window.document.body.innerHTML.trim());
   assert.equal(full.window.document.querySelector('script[src="/talkdom.js"]')!==null,true);
   assert.equal(full.window.document.querySelector('script[src="/site.js"]')!==null,true);
   full.window.close();
+  partial.window.close();
  }
+});
+
+test('morph playground preserves keyed nodes, focused drafts and ignored widget state',async t=>{
+ const e=setup(t,'docs.html');
+ e.w.document.querySelector('a[href="/examples.html"]').click();
+ await waitFor(()=>e.w.document.getElementById('morph-form'));
+ const input=e.w.document.getElementById('morph-draft');
+ const alpha=e.w.document.querySelector('[data-morph-key="alpha"]');
+ const beta=e.w.document.querySelector('[data-morph-key="beta"]');
+ const widget=e.w.document.getElementById('morph-widget');
+ widget.open=true;
+ input.focus();input.value='Unsent draft';input.setSelectionRange(2,6);
+ e.w.document.getElementById('morph-form').dispatchEvent(new e.w.SubmitEvent('submit',{bubbles:true,cancelable:true}));
+ await waitFor(()=>beta.textContent.includes('updated'));
+ assert.equal(e.w.document.getElementById('morph-draft'),input);
+ assert.equal(e.w.document.activeElement,input);
+ assert.equal(input.value,'Unsent draft');
+ assert.equal(input.selectionStart,2);assert.equal(input.selectionEnd,6);
+ assert.equal(e.w.document.querySelector('#morph-cards li:first-child'),beta);
+ assert.equal(e.w.document.querySelector('#morph-cards li:last-child'),alpha);
+ assert.equal(widget.open,true);assert.ok(widget.textContent.includes('Client-managed notes'));
+ assert.equal(e.w.document.querySelector('.talkdom-loading'),null);
 });
 
 test('loading indicator works on fetched examples and cleans up on completion',async t=>{

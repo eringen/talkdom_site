@@ -16,6 +16,8 @@ Open `http://localhost:3000`. Source fragments under `partials/` and the matchin
 
 Form submissions, event senders, DOM methods, and request loading state use the released core. The form playground echoes its encoded request inside an isolated frame. JSON payloads use a custom method.
 
-The regression suite covers fragment entry, reversed category/detail responses, failures and retries, history restoration, all reference entries, and the loading example.
+The 0.8.0 guide covers `morph`, `morph-outer`, stable keys, ignored widgets, and the optional sanitizer hook. The morph playground uses the real released runtime to reorder keyed cards while retaining a focused draft and an open ignored widget. HTML remains trusted by default; security documentation explains origin-checked triggers, persistence checks, and WebSocket controls.
+
+The regression suite covers fragment entry, reversed category/detail responses, failures and retries, history restoration, all reference entries, loading state, and the morph playground's identity, focus, selection and ignored-widget behavior.
 
 Publish from the site checkout with `sh deploy.sh`. It builds the stylesheet locally, stages the public assets on the host, then prompts for sudo to install them in `/var/www/talkdom.org/`.

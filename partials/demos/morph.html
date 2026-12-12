@@ -1,0 +1,13 @@
+<form id="morph-form" receiver="morph-demo" accepts="morph-outer" sender-submit="morph-demo get: /partials/demos/morph.html apply: morph-outer" class="space-y-4">
+<div class="space-y-2">
+  <label for="morph-draft" class="block text-sm text-gray-300">Your draft</label>
+  <input id="morph-draft" name="draft" value="My draft" autocomplete="off" class="w-full rounded border border-gray-700 bg-gray-900 px-3 py-2 text-gray-100"/>
+  <button type="submit" class="px-4 py-2 bg-amber-400 text-gray-950 rounded text-sm font-semibold hover:bg-amber-300 transition-colors">Refresh cards</button>
+  <p class="text-xs text-gray-500">Keyboard shortcut: Enter in the field. Clicking the button moves focus; unfocused fields use the response value.</p>
+</div>
+<ul id="morph-cards" class="space-y-2 text-sm text-gray-300">
+  <li data-morph-key="beta" class="rounded border border-gray-700 p-3">Beta — updated and moved first</li>
+  <li data-morph-key="alpha" class="rounded border border-gray-700 p-3">Alpha — updated in place</li>
+</ul>
+<details id="morph-widget"><summary>Server notes</summary><p>The ignored widget keeps its client state instead.</p></details>
+</form>

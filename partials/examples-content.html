@@ -300,6 +300,43 @@
     </div>
   </div>
 
+  <section id="morph-playground" class="border border-gray-800 rounded-lg overflow-hidden scroll-mt-24">
+    <div class="px-5 py-3 bg-gray-900 border-b border-gray-800">
+      <h2 class="text-sm font-semibold text-gray-200">Morph Without Replacing Matching Elements <span class="text-amber-400">0.8.0</span></h2>
+    </div>
+    <div class="p-5 space-y-4">
+      <p class="text-sm text-gray-400">Type a draft and press Enter while the input is focused. The response uses <code>morph-outer</code> to update the form without moving its editing container. Cards reorder while your focused draft stays in place because its default value is unchanged. Open the notes widget first to see <code>data-morph-ignore</code> keep its state.</p>
+      <form id="morph-form" receiver="morph-demo" accepts="morph-outer" sender-submit="morph-demo get: /partials/demos/morph.html apply: morph-outer" class="space-y-4">
+        <div class="space-y-2">
+          <label for="morph-draft" class="block text-sm text-gray-300">Your draft</label>
+          <input id="morph-draft" name="draft" value="My draft" autocomplete="off" class="w-full rounded border border-gray-700 bg-gray-900 px-3 py-2 text-gray-100"/>
+          <button type="submit" class="px-4 py-2 bg-amber-400 text-gray-950 rounded text-sm font-semibold hover:bg-amber-300 transition-colors">Refresh cards</button>
+          <p class="text-xs text-gray-500">Keyboard shortcut: Enter in the field. Clicking the button moves focus; unfocused fields use the response value.</p>
+        </div>
+        <ul id="morph-cards" class="space-y-2 text-sm text-gray-300">
+          <li data-morph-key="alpha" class="rounded border border-gray-700 p-3">Alpha — original</li>
+          <li data-morph-key="beta" class="rounded border border-gray-700 p-3">Beta — original</li>
+        </ul>
+        <details id="morph-widget" data-morph-ignore class="rounded border border-gray-700 p-3 text-sm text-gray-300">
+          <summary class="cursor-pointer">Client-managed notes</summary>
+          <p class="mt-2">This open state and content survive the update.</p>
+        </details>
+      </form>
+      <details>
+        <summary class="text-xs text-gray-500 cursor-pointer hover:text-gray-300">View Source</summary>
+        <pre class="mt-2 bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 overflow-x-auto"><code>&lt;form id="editor" receiver="feed" accepts="morph-outer"
+      sender-submit="feed get: /items.html apply: morph-outer"&gt;
+  &lt;input id="draft" value="My draft"&gt;
+  &lt;ul&gt;&lt;li data-morph-key="alpha"&gt;Alpha&lt;/li&gt;&lt;/ul&gt;
+  &lt;details id="notes" data-morph-ignore&gt;Client-owned notes&lt;/details&gt;
+&lt;/form&gt;
+
+&lt;!-- Response returns the same form root and stable child keys. --&gt;
+&lt;!-- Keep the editing container in place while reordering list items. --&gt;</code></pre>
+      </details>
+    </div>
+  </section>
+
   <!-- Tips -->
   <section class="border border-amber-400/20 bg-amber-400/5 rounded-lg p-6 space-y-5">
     <div>
