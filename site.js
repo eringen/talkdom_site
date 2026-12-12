@@ -92,7 +92,78 @@
       if (first) loadCategory(root, first, root.dataset.selectedItem);
     });
   }
+  function appendEventLog(type, detail) {
+    if (!detail || !detail.receiver) return;
+    var receiver = String(detail.receiver);
+    document.querySelectorAll('[data-event-log]').forEach(function (list) {
+      var targets = (list.getAttribute('data-event-log') || '').trim().split(/\s+/);
+      if (targets.indexOf(receiver) === -1) return;
+      var empty = list.querySelector('[data-event-empty]');
+      if (empty) empty.remove();
+      var item = document.createElement('li');
+      item.className = 'flex flex-wrap items-center gap-2 rounded border border-gray-800 bg-gray-950/70 px-2.5 py-1.5 font-mono text-xs';
+      var badge = document.createElement('span');
+      var tone = type === 'talkdom:error'
+        ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+        : type === 'talkdom:start'
+          ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+          : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      badge.className = 'rounded border px-1.5 py-0.5 text-[11px] ' + tone;
+      badge.textContent = type;
+      var meta = document.createElement('span');
+      meta.className = 'text-gray-300';
+      var summary = detail.receiver + (detail.selector ? ' ' + detail.selector : '');
+      if (detail.reason) summary += ' (' + detail.reason + ')';
+      meta.textContent = summary;
+      item.appendChild(badge);
+      item.appendChild(meta);
+      list.insertBefore(item, list.firstChild);
+      while (list.children.length > 6) list.removeChild(list.lastChild);
+    });
+  }
+  ['talkdom:start', 'talkdom:done', 'talkdom:error'].forEach(function (name) {
+    document.addEventListener(name, function (event) {
+      appendEventLog(name, event.detail);
+    });
+  });
   document.addEventListener('click', function (event) {
+    var clearLog = event.target.closest('[data-clear-log]');
+    if (clearLog) {
+      var target = clearLog.getAttribute('data-clear-log');
+      document.querySelectorAll('[data-event-log]').forEach(function (list) {
+        if ((list.getAttribute('data-event-log') || '').trim() !== target) return;
+        list.replaceChildren();
+        var empty = document.createElement('li');
+        empty.setAttribute('data-event-empty', '');
+        empty.className = 'text-xs text-gray-500';
+        empty.textContent = 'Trigger an action above to watch talkdom:start, talkdom:done, and talkdom:error fire live.';
+        list.appendChild(empty);
+      });
+      return;
+    }
+    var clearPersist = event.target.closest('[data-clear-persist]');
+    if (clearPersist) {
+      var name = clearPersist.getAttribute('data-clear-persist');
+      try { window.localStorage.removeItem('talkDOM:' + name); } catch (_) {}
+      var el = document.querySelector('[receiver="' + name + '"]');
+      if (el) el.textContent = clearPersist.getAttribute('data-reset-text') || 'No preference selected yet.';
+      return;
+    }
+    var copyBtn = event.target.closest('[data-copy-source]');
+    if (copyBtn) {
+      var box = copyBtn.closest('details');
+      var pre = box && box.querySelector('pre');
+      if (!pre) return;
+      var original = copyBtn.textContent;
+      var finish = function () {
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () { if (copyBtn.isConnected) copyBtn.textContent = original; }, 1400);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(pre.textContent).then(finish, function () {});
+      }
+      return;
+    }
     var button = event.target.closest('[data-category], [data-item]');
     if (!button) return;
     var root = button.closest('[data-api-browser]');
