@@ -71,20 +71,172 @@
       <p class="text-gray-400 max-w-2xl leading-relaxed">Interactive demos running live on this page. Every example shows the receiver contract, alternative patterns you can compare side by side, and copyable source.</p>
     </div>
     <nav aria-label="Example categories" class="flex flex-wrap gap-2 pt-1">
-      <a href="#sec-fetching" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">1. Fetching &amp; Swapping</a>
-      <a href="#sec-composition" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">2. Pipes, Parallel &amp; Confirm</a>
-      <a href="#sec-forms-dom" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">3. Forms, DOM &amp; Events</a>
-      <a href="#sec-morph" class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-medium text-amber-300 hover:border-amber-400/60 transition-colors">4. DOM Morphing (0.8.0)</a>
+      <a href="#sec-morph" class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-medium text-amber-300 hover:border-amber-400/60 transition-colors">1. DOM Morphing (0.8.0)</a>
+      <a href="#sec-fetching" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">2. Fetching &amp; Swapping</a>
+      <a href="#sec-composition" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">3. Pipes, Parallel &amp; Confirm</a>
+      <a href="#sec-forms-dom" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">4. Forms, DOM &amp; Events</a>
       <a href="#sec-safety-api" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">5. Safety, State &amp; JS API</a>
     </nav>
   </header>
 
   <!-- ========================================================= -->
-  <!-- SECTION 1: Fetching & Swapping                            -->
+  <!-- SECTION 1: DOM Morphing (0.8.0)                           -->
+  <!-- ========================================================= -->
+  <section id="sec-morph" class="space-y-6 scroll-mt-24">
+    <div class="border-b border-gray-800 pb-3">
+      <div class="flex items-center gap-2.5">
+        <h2 class="text-lg font-semibold text-gray-100">1. DOM Morphing</h2>
+        <span class="rounded-full bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 font-mono text-[11px] text-amber-300">New in 0.8.0</span>
+      </div>
+      <p class="text-sm text-gray-400 mt-0.5">Patch only what changed while keeping matching DOM nodes, active focus, text selection, and <code class="font-mono text-amber-400/90 text-xs">data-morph-ignore</code> widgets intact. Compare <code class="font-mono text-amber-400/90 text-xs">morph-outer</code> (root + children) against <code class="font-mono text-amber-400/90 text-xs">morph</code> (children only).</p>
+    </div>
+
+    <!-- Example 11: Morph Outer Playground -->
+    <article id="morph-playground" class="border border-amber-400/25 rounded-xl bg-gray-900/30 overflow-hidden scroll-mt-24">
+      <div class="px-5 py-3.5 bg-gray-900/90 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-semibold text-gray-100">Morph Outer: Keep Focus, Keyed Cards &amp; Ignored Widget</h3>
+        <span class="font-mono text-[11px] rounded bg-amber-400/15 px-2 py-0.5 text-amber-300">apply: morph-outer</span>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="rounded-lg border border-gray-800 bg-gray-950/50 p-3.5 text-xs text-gray-300 space-y-1.5">
+          <div class="font-semibold text-amber-300">Try this 3-step check:</div>
+          <ol class="list-decimal list-inside space-y-1 text-gray-400">
+            <li>Open <strong class="text-gray-200">Client-managed notes</strong> below (<code class="font-mono text-amber-400/90">data-morph-ignore</code>).</li>
+            <li>Click inside <strong class="text-gray-200">Your draft</strong>, edit the text, and highlight a word.</li>
+            <li>Press <kbd class="rounded border border-gray-700 bg-gray-800 px-1.5 py-0.5 font-mono text-[11px] text-gray-200">Enter</kbd> — cards reorder in place while your cursor, selection, and open widget survive.</li>
+          </ol>
+        </div>
+        <form id="morph-form" receiver="morph-demo" accepts="morph-outer" sender-submit="morph-demo get: /partials/demos/morph.html apply: morph-outer" class="space-y-4">
+          <div class="space-y-2">
+            <label for="morph-draft" class="flex items-center justify-between gap-2 text-sm font-medium text-gray-300">
+              <span>Your draft</span>
+              <span class="rounded-full bg-gray-800 px-2.5 py-0.5 text-[11px] font-mono text-gray-400">State: Initial (Alpha first)</span>
+            </label>
+            <input id="morph-draft" name="draft" value="My draft" autocomplete="off" class="w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 focus:border-amber-400 focus:outline-none"/>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="submit" class="px-4 py-2 bg-amber-400 text-gray-950 rounded-md text-sm font-semibold hover:bg-amber-300 transition-colors">Refresh cards</button>
+              <button type="button" sender="morph-demo get: /partials/demos/morph-initial.html apply: morph-outer" class="px-3.5 py-2 border border-gray-700 bg-gray-900 text-gray-200 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">Reset order</button>
+            </div>
+            <p class="text-xs text-gray-500">Keyboard shortcut: press Enter while focused in the input. Clicking a button moves focus; unfocused fields accept the response value.</p>
+          </div>
+          <ul id="morph-cards" class="space-y-2 text-sm text-gray-300">
+            <li data-morph-key="alpha" class="flex items-center justify-between gap-3 rounded-md border border-gray-700 bg-gray-900/50 p-3">
+              <span><strong class="text-gray-200">Alpha</strong> — original</span>
+              <span class="font-mono text-[11px] text-gray-500">key="alpha"</span>
+            </li>
+            <li data-morph-key="beta" class="flex items-center justify-between gap-3 rounded-md border border-gray-700 bg-gray-900/50 p-3">
+              <span><strong class="text-gray-200">Beta</strong> — original</span>
+              <span class="font-mono text-[11px] text-gray-500">key="beta"</span>
+            </li>
+          </ul>
+          <details id="morph-widget" data-morph-ignore class="rounded-md border border-gray-700 bg-gray-950/40 p-3 text-sm text-gray-300">
+            <summary class="cursor-pointer">Client-managed notes</summary>
+            <p class="mt-2 text-xs text-gray-400">This open state and content survive the update because of <code class="font-mono text-amber-400/90">data-morph-ignore</code>.</p>
+          </details>
+        </form>
+        <details class="pt-1">
+          <summary class="text-xs text-gray-500 cursor-pointer hover:text-gray-300 select-none">View Source &amp; Alternatives</summary>
+          <div class="mt-2 relative">
+            <button type="button" data-copy-source class="absolute top-2.5 right-2.5 rounded border border-gray-700 bg-gray-800 px-2 py-1 text-[11px] font-mono text-gray-300 hover:text-amber-300">Copy</button>
+            <pre class="bg-gray-950 border border-gray-800 rounded-lg p-4 pr-16 font-mono text-xs text-gray-200 overflow-x-auto"><code>&lt;form id="editor" receiver="feed" accepts="morph-outer"
+      sender-submit="feed get: /items.html apply: morph-outer"&gt;
+  &lt;input id="draft" value="My draft"&gt;
+  &lt;ul&gt;
+    &lt;li data-morph-key="alpha"&gt;Alpha&lt;/li&gt;
+    &lt;li data-morph-key="beta"&gt;Beta&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;details id="notes" data-morph-ignore&gt;Client-owned notes&lt;/details&gt;
+&lt;/form&gt;
+
+&lt;!-- Response returns the same form root and stable child keys. --&gt;
+&lt;!-- Keep the editing container in place while reordering list items. --&gt;</code></pre>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- Example 12: Morph Inner Alternative -->
+    <article id="morph-inner-playground" class="border border-gray-800 rounded-xl bg-gray-900/30 overflow-hidden scroll-mt-24">
+      <div class="px-5 py-3.5 bg-gray-900/90 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-semibold text-gray-100">Morph Inner: Patch a Live Status Board</h3>
+        <span class="font-mono text-[11px] rounded bg-amber-400/15 px-2 py-0.5 text-amber-300">apply: morph</span>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-gray-400">When your server only returns the inner children (not the outer receiver tag), use <code class="font-mono text-amber-400/80 text-xs">apply: morph</code>. Open the operator note, then toggle between Healthy and Busy snapshots — keyed rows reorder and recolor in place while the outer box and ignored note stay untouched.</p>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-mono text-gray-500">
+            <span>receiver="morph-board" accepts="morph"</span>
+            <span>children-only patch</span>
+          </div>
+          <div receiver="morph-board" accepts="morph" class="p-4 bg-gray-950/70 rounded-lg border border-gray-800">
+            <ul class="space-y-2 text-sm">
+              <li data-morph-key="api" class="flex items-center justify-between gap-3 rounded-md border border-gray-800 bg-gray-950/60 px-3.5 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  <span class="font-medium text-gray-200">API Gateway</span>
+                  <span class="font-mono text-[11px] text-gray-500">key="api"</span>
+                </div>
+                <span class="font-mono text-xs text-emerald-300">21 ms &middot; Healthy</span>
+              </li>
+              <li data-morph-key="worker" class="flex items-center justify-between gap-3 rounded-md border border-gray-800 bg-gray-950/60 px-3.5 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  <span class="font-medium text-gray-200">Job Worker</span>
+                  <span class="font-mono text-[11px] text-gray-500">key="worker"</span>
+                </div>
+                <span class="font-mono text-xs text-emerald-300">4 jobs &middot; Healthy</span>
+              </li>
+              <li data-morph-key="edge" class="flex items-center justify-between gap-3 rounded-md border border-gray-800 bg-gray-950/60 px-3.5 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  <span class="font-medium text-gray-200">Edge Cache</span>
+                  <span class="font-mono text-[11px] text-gray-500">key="edge"</span>
+                </div>
+                <span class="font-mono text-xs text-emerald-300">99.4% hit</span>
+              </li>
+            </ul>
+            <details id="board-notes" data-morph-ignore class="mt-3 rounded-md border border-gray-800 bg-gray-950/40 px-3.5 py-2.5 text-xs text-gray-400">
+              <summary class="cursor-pointer text-gray-300">Local operator note (<code class="font-mono text-amber-400/90">data-morph-ignore</code>)</summary>
+              <p class="mt-2">Toggle this open before switching snapshots — inner morph skips this subtree completely.</p>
+            </details>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button sender="morph-board get: /partials/demos/morph-board-b.html apply: morph" class="px-4 py-2 bg-amber-400 text-gray-950 rounded-md text-sm font-semibold hover:bg-amber-300 transition-colors">
+            Load Busy Snapshot
+          </button>
+          <button sender="morph-board get: /partials/demos/morph-board-a.html apply: morph" class="px-4 py-2 border border-gray-700 bg-gray-900 text-gray-200 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">
+            Load Healthy Snapshot
+          </button>
+        </div>
+        <details class="pt-1">
+          <summary class="text-xs text-gray-500 cursor-pointer hover:text-gray-300 select-none">View Source &amp; Alternatives</summary>
+          <div class="mt-2 relative">
+            <button type="button" data-copy-source class="absolute top-2.5 right-2.5 rounded border border-gray-700 bg-gray-800 px-2 py-1 text-[11px] font-mono text-gray-300 hover:text-amber-300">Copy</button>
+            <pre class="bg-gray-950 border border-gray-800 rounded-lg p-4 pr-16 font-mono text-xs text-gray-200 overflow-x-auto">&lt;div receiver="morph-board" accepts="morph"&gt;
+  &lt;ul&gt;
+    &lt;li data-morph-key="api"&gt;API Gateway&lt;/li&gt;
+    &lt;li data-morph-key="worker"&gt;Job Worker&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;details data-morph-ignore&gt;Operator note&lt;/details&gt;
+&lt;/div&gt;
+
+&lt;!-- Pair with poll="5000ms morph-board get: /status.html apply: morph" for live dashboards --&gt;
+&lt;button sender="morph-board get: /partials/demos/morph-board-b.html apply: morph"&gt;
+  Load Busy Snapshot
+&lt;/button&gt;</pre>
+          </div>
+        </details>
+      </div>
+    </article>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 2: Fetching & Swapping                            -->
   <!-- ========================================================= -->
   <section id="sec-fetching" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">1. Fetching &amp; Swapping</h2>
+      <h2 class="text-lg font-semibold text-gray-100">2. Fetching &amp; Swapping</h2>
       <p class="text-sm text-gray-400 mt-0.5">Fetch HTML or text fragments and decide how each receiver inserts them: <code class="font-mono text-amber-400/90 text-xs">inner</code>, <code class="font-mono text-amber-400/90 text-xs">text</code>, <code class="font-mono text-amber-400/90 text-xs">append</code>, or <code class="font-mono text-amber-400/90 text-xs">outer</code>.</p>
     </div>
 
@@ -223,11 +375,11 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- SECTION 2: Composition & Broadcast                        -->
+  <!-- SECTION 3: Composition & Broadcast                        -->
   <!-- ========================================================= -->
   <section id="sec-composition" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">2. Pipes, Parallel Chains &amp; Confirm</h2>
+      <h2 class="text-lg font-semibold text-gray-100">3. Pipes, Parallel Chains &amp; Confirm</h2>
       <p class="text-sm text-gray-400 mt-0.5">Chain dependent steps with <code class="font-mono text-amber-400/90 text-xs">|</code>, run independent messages together with <code class="font-mono text-amber-400/90 text-xs">;</code>, broadcast to shared receiver names, or gate destructive actions with <code class="font-mono text-amber-400/90 text-xs">confirm:</code>.</p>
     </div>
 
@@ -382,11 +534,11 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- SECTION 3: Forms, DOM & Events                            -->
+  <!-- SECTION 4: Forms, DOM & Events                            -->
   <!-- ========================================================= -->
   <section id="sec-forms-dom" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">3. Forms, DOM &amp; Events</h2>
+      <h2 class="text-lg font-semibold text-gray-100">4. Forms, DOM &amp; Events</h2>
       <p class="text-sm text-gray-400 mt-0.5">Serialize forms with CSRF headers, toggle classes, react to non-click DOM events, and inspect live loading and lifecycle events.</p>
     </div>
 
@@ -569,158 +721,6 @@
 document.addEventListener("talkdom:done", e =&gt; console.log("done:", e.detail));
 document.addEventListener("talkdom:error", e =&gt; console.warn("error:", e.detail));
 &lt;/script&gt;</pre>
-          </div>
-        </details>
-      </div>
-    </article>
-  </section>
-
-  <!-- ========================================================= -->
-  <!-- SECTION 4: DOM Morphing (0.8.0)                           -->
-  <!-- ========================================================= -->
-  <section id="sec-morph" class="space-y-6 scroll-mt-24">
-    <div class="border-b border-gray-800 pb-3">
-      <div class="flex items-center gap-2.5">
-        <h2 class="text-lg font-semibold text-gray-100">4. DOM Morphing</h2>
-        <span class="rounded-full bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 font-mono text-[11px] text-amber-300">New in 0.8.0</span>
-      </div>
-      <p class="text-sm text-gray-400 mt-0.5">Patch only what changed while keeping matching DOM nodes, active focus, text selection, and <code class="font-mono text-amber-400/90 text-xs">data-morph-ignore</code> widgets intact. Compare <code class="font-mono text-amber-400/90 text-xs">morph-outer</code> (root + children) against <code class="font-mono text-amber-400/90 text-xs">morph</code> (children only).</p>
-    </div>
-
-    <!-- Example 11: Morph Outer Playground -->
-    <article id="morph-playground" class="border border-amber-400/25 rounded-xl bg-gray-900/30 overflow-hidden scroll-mt-24">
-      <div class="px-5 py-3.5 bg-gray-900/90 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-sm font-semibold text-gray-100">Morph Outer: Keep Focus, Keyed Cards &amp; Ignored Widget</h3>
-        <span class="font-mono text-[11px] rounded bg-amber-400/15 px-2 py-0.5 text-amber-300">apply: morph-outer</span>
-      </div>
-      <div class="p-5 space-y-4">
-        <div class="rounded-lg border border-gray-800 bg-gray-950/50 p-3.5 text-xs text-gray-300 space-y-1.5">
-          <div class="font-semibold text-amber-300">Try this 3-step check:</div>
-          <ol class="list-decimal list-inside space-y-1 text-gray-400">
-            <li>Open <strong class="text-gray-200">Client-managed notes</strong> below (<code class="font-mono text-amber-400/90">data-morph-ignore</code>).</li>
-            <li>Click inside <strong class="text-gray-200">Your draft</strong>, edit the text, and highlight a word.</li>
-            <li>Press <kbd class="rounded border border-gray-700 bg-gray-800 px-1.5 py-0.5 font-mono text-[11px] text-gray-200">Enter</kbd> — cards reorder in place while your cursor, selection, and open widget survive.</li>
-          </ol>
-        </div>
-        <form id="morph-form" receiver="morph-demo" accepts="morph-outer" sender-submit="morph-demo get: /partials/demos/morph.html apply: morph-outer" class="space-y-4">
-          <div class="space-y-2">
-            <label for="morph-draft" class="flex items-center justify-between gap-2 text-sm font-medium text-gray-300">
-              <span>Your draft</span>
-              <span class="rounded-full bg-gray-800 px-2.5 py-0.5 text-[11px] font-mono text-gray-400">State: Initial (Alpha first)</span>
-            </label>
-            <input id="morph-draft" name="draft" value="My draft" autocomplete="off" class="w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 focus:border-amber-400 focus:outline-none"/>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="submit" class="px-4 py-2 bg-amber-400 text-gray-950 rounded-md text-sm font-semibold hover:bg-amber-300 transition-colors">Refresh cards</button>
-              <button type="button" sender="morph-demo get: /partials/demos/morph-initial.html apply: morph-outer" class="px-3.5 py-2 border border-gray-700 bg-gray-900 text-gray-200 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">Reset order</button>
-            </div>
-            <p class="text-xs text-gray-500">Keyboard shortcut: press Enter while focused in the input. Clicking a button moves focus; unfocused fields accept the response value.</p>
-          </div>
-          <ul id="morph-cards" class="space-y-2 text-sm text-gray-300">
-            <li data-morph-key="alpha" class="flex items-center justify-between gap-3 rounded-md border border-gray-700 bg-gray-900/50 p-3">
-              <span><strong class="text-gray-200">Alpha</strong> — original</span>
-              <span class="font-mono text-[11px] text-gray-500">key="alpha"</span>
-            </li>
-            <li data-morph-key="beta" class="flex items-center justify-between gap-3 rounded-md border border-gray-700 bg-gray-900/50 p-3">
-              <span><strong class="text-gray-200">Beta</strong> — original</span>
-              <span class="font-mono text-[11px] text-gray-500">key="beta"</span>
-            </li>
-          </ul>
-          <details id="morph-widget" data-morph-ignore class="rounded-md border border-gray-700 bg-gray-950/40 p-3 text-sm text-gray-300">
-            <summary class="cursor-pointer">Client-managed notes</summary>
-            <p class="mt-2 text-xs text-gray-400">This open state and content survive the update because of <code class="font-mono text-amber-400/90">data-morph-ignore</code>.</p>
-          </details>
-        </form>
-        <details class="pt-1">
-          <summary class="text-xs text-gray-500 cursor-pointer hover:text-gray-300 select-none">View Source &amp; Alternatives</summary>
-          <div class="mt-2 relative">
-            <button type="button" data-copy-source class="absolute top-2.5 right-2.5 rounded border border-gray-700 bg-gray-800 px-2 py-1 text-[11px] font-mono text-gray-300 hover:text-amber-300">Copy</button>
-            <pre class="bg-gray-950 border border-gray-800 rounded-lg p-4 pr-16 font-mono text-xs text-gray-200 overflow-x-auto"><code>&lt;form id="editor" receiver="feed" accepts="morph-outer"
-      sender-submit="feed get: /items.html apply: morph-outer"&gt;
-  &lt;input id="draft" value="My draft"&gt;
-  &lt;ul&gt;
-    &lt;li data-morph-key="alpha"&gt;Alpha&lt;/li&gt;
-    &lt;li data-morph-key="beta"&gt;Beta&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;details id="notes" data-morph-ignore&gt;Client-owned notes&lt;/details&gt;
-&lt;/form&gt;
-
-&lt;!-- Response returns the same form root and stable child keys. --&gt;
-&lt;!-- Keep the editing container in place while reordering list items. --&gt;</code></pre>
-          </div>
-        </details>
-      </div>
-    </article>
-
-    <!-- Example 12: Morph Inner Alternative -->
-    <article id="morph-inner-playground" class="border border-gray-800 rounded-xl bg-gray-900/30 overflow-hidden scroll-mt-24">
-      <div class="px-5 py-3.5 bg-gray-900/90 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-sm font-semibold text-gray-100">Morph Inner: Patch a Live Status Board</h3>
-        <span class="font-mono text-[11px] rounded bg-amber-400/15 px-2 py-0.5 text-amber-300">apply: morph</span>
-      </div>
-      <div class="p-5 space-y-4">
-        <p class="text-sm text-gray-400">When your server only returns the inner children (not the outer receiver tag), use <code class="font-mono text-amber-400/80 text-xs">apply: morph</code>. Open the operator note, then toggle between Healthy and Busy snapshots — keyed rows reorder and recolor in place while the outer box and ignored note stay untouched.</p>
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] font-mono text-gray-500">
-            <span>receiver="morph-board" accepts="morph"</span>
-            <span>children-only patch</span>
-          </div>
-          <div receiver="morph-board" accepts="morph" class="p-4 bg-gray-950/70 rounded-lg border border-gray-800">
-            <ul class="space-y-2 text-sm">
-              <li data-morph-key="api" class="flex items-center justify-between gap-3 rounded-md border border-gray-800 bg-gray-950/60 px-3.5 py-2.5">
-                <div class="flex items-center gap-2.5">
-                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                  <span class="font-medium text-gray-200">API Gateway</span>
-                  <span class="font-mono text-[11px] text-gray-500">key="api"</span>
-                </div>
-                <span class="font-mono text-xs text-emerald-300">21 ms &middot; Healthy</span>
-              </li>
-              <li data-morph-key="worker" class="flex items-center justify-between gap-3 rounded-md border border-gray-800 bg-gray-950/60 px-3.5 py-2.5">
-                <div class="flex items-center gap-2.5">
-                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                  <span class="font-medium text-gray-200">Job Worker</span>
-                  <span class="font-mono text-[11px] text-gray-500">key="worker"</span>
-                </div>
-                <span class="font-mono text-xs text-emerald-300">4 jobs &middot; Healthy</span>
-              </li>
-              <li data-morph-key="edge" class="flex items-center justify-between gap-3 rounded-md border border-gray-800 bg-gray-950/60 px-3.5 py-2.5">
-                <div class="flex items-center gap-2.5">
-                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                  <span class="font-medium text-gray-200">Edge Cache</span>
-                  <span class="font-mono text-[11px] text-gray-500">key="edge"</span>
-                </div>
-                <span class="font-mono text-xs text-emerald-300">99.4% hit</span>
-              </li>
-            </ul>
-            <details id="board-notes" data-morph-ignore class="mt-3 rounded-md border border-gray-800 bg-gray-950/40 px-3.5 py-2.5 text-xs text-gray-400">
-              <summary class="cursor-pointer text-gray-300">Local operator note (<code class="font-mono text-amber-400/90">data-morph-ignore</code>)</summary>
-              <p class="mt-2">Toggle this open before switching snapshots — inner morph skips this subtree completely.</p>
-            </details>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <button sender="morph-board get: /partials/demos/morph-board-b.html apply: morph" class="px-4 py-2 bg-amber-400 text-gray-950 rounded-md text-sm font-semibold hover:bg-amber-300 transition-colors">
-            Load Busy Snapshot
-          </button>
-          <button sender="morph-board get: /partials/demos/morph-board-a.html apply: morph" class="px-4 py-2 border border-gray-700 bg-gray-900 text-gray-200 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">
-            Load Healthy Snapshot
-          </button>
-        </div>
-        <details class="pt-1">
-          <summary class="text-xs text-gray-500 cursor-pointer hover:text-gray-300 select-none">View Source &amp; Alternatives</summary>
-          <div class="mt-2 relative">
-            <button type="button" data-copy-source class="absolute top-2.5 right-2.5 rounded border border-gray-700 bg-gray-800 px-2 py-1 text-[11px] font-mono text-gray-300 hover:text-amber-300">Copy</button>
-            <pre class="bg-gray-950 border border-gray-800 rounded-lg p-4 pr-16 font-mono text-xs text-gray-200 overflow-x-auto">&lt;div receiver="morph-board" accepts="morph"&gt;
-  &lt;ul&gt;
-    &lt;li data-morph-key="api"&gt;API Gateway&lt;/li&gt;
-    &lt;li data-morph-key="worker"&gt;Job Worker&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;details data-morph-ignore&gt;Operator note&lt;/details&gt;
-&lt;/div&gt;
-
-&lt;!-- Pair with poll="5000ms morph-board get: /status.html apply: morph" for live dashboards --&gt;
-&lt;button sender="morph-board get: /partials/demos/morph-board-b.html apply: morph"&gt;
-  Load Busy Snapshot
-&lt;/button&gt;</pre>
           </div>
         </details>
       </div>
