@@ -32,7 +32,7 @@
     <div class="min-w-0 flex-1 max-w-3xl">
 
       <h1 class="text-4xl font-bold text-gray-100 mb-2">Documentation</h1>
-      <p class="text-gray-400 mb-12">Reference for talkDOM 0.7.0 · Released December 4, 2026.</p>
+      <p class="text-gray-400 mb-12">Reference for talkDOM 0.8.0 · Released December 12, 2026.</p>
 
       <!-- Installation -->
       <section id="installation" class="mb-16 scroll-mt-24">
@@ -41,10 +41,10 @@
 
         <h3 class="text-lg font-semibold text-gray-100 mb-2">CDN</h3>
         <p class="text-gray-300 mb-3">Add a single script tag. No build tools, no configuration.</p>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.7.0/dist/talkdom.min.js"&gt;&lt;/script&gt;</code></pre>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.8.0/dist/talkdom.min.js"&gt;&lt;/script&gt;</code></pre>
 
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">npm</h3>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>npm install talkdom@0.7.0</code></pre>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>npm install talkdom@0.8.0</code></pre>
 
 <p class="text-gray-300 leading-relaxed mb-3">The package contains classic browser scripts that expose <code>window.talkDOM</code>. It does not export a named ES module or Node API. Node 24.15+ is needed for development tooling, not browser usage.</p>
 
@@ -313,8 +313,8 @@ const elements = talkDOM.receivers(&quot;content&quot;);</code></pre></section>
       <section id="websocket" class="mb-16 scroll-mt-24">
         <h2 class="text-2xl font-bold text-gray-100 mb-4">WebSocket Plugin</h2>
         <p class="text-gray-300 mb-4">The optional WebSocket plugin adds server-push via WebSocket as an alternative to polling. Load it after the core library:</p>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 mb-6"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.7.0/dist/talkdom.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.7.0/dist/talkdom-ws.min.js"&gt;&lt;/script&gt;</code></pre>
+        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200 mb-6"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.8.0/dist/talkdom.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.8.0/dist/talkdom-ws.min.js"&gt;&lt;/script&gt;</code></pre>
 
         <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">Receiving</h3>
         <p class="text-gray-300 mb-3">Add <code class="text-amber-400">ws:</code> as the last keyword on a receiver with a WebSocket URL as its argument:</p>

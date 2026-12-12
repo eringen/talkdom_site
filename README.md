@@ -1,6 +1,6 @@
 # talkdom.org
 
-Static documentation and examples for **talkDOM 0.7.0** (December 4, 2026).
+Static documentation and examples for **talkDOM 0.8.0** (December 12, 2026).
 
 The bundled `talkdom.js` is the released core source. Public CDN examples are pinned to the same version. `site.js` owns API-browser selection; it loads once on every page, including fragment navigation.
 
