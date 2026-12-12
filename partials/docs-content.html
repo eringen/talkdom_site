@@ -133,6 +133,7 @@
         <ul class="list-disc list-inside text-gray-300 space-y-2 mb-4">
           <li>Use stable <code>id</code> or <code>data-morph-key</code> values to match and reorder siblings. <code>data-morph-key</code> takes precedence. Different records need different keys.</li>
           <li>Matching nodes retain event listeners. Surviving focused inputs keep focus and selection; unsaved typing is retained when the incoming default value has not changed. This does not preserve every form value unconditionally.</li>
+          <li>In 0.8.0, moving a focused input's ancestor during a morph can reset its unsaved value. Keep editing containers in place, or mark a fully client-managed editor with <code>data-morph-ignore</code>.</li>
           <li><code>morph-ignore</code> or <code>data-morph-ignore</code> leaves an existing widget's attributes and subtree untouched. Use it only for content your JavaScript manages.</li>
           <li>Morph operations work with <code>accepts</code>, <code>persist</code>, pipes, and WebSocket JSON envelopes.</li>
         </ul>

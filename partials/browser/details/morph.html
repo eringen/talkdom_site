@@ -6,4 +6,5 @@
   &lt;li data-morph-key=&quot;item-42&quot;&gt;Original title&lt;/li&gt;
 &lt;/ul&gt;</code></pre></div>
   <ul class="list-disc list-inside text-sm text-gray-400 space-y-2"><li><code>morph</code> updates children; <code>morph-outer</code> updates the receiver too when its root tag matches. Incompatible outer markup replaces the element.</li><li>Stable <code>id</code> or <code>data-morph-key</code> values preserve matching sibling identity and listeners when reordering.</li><li>Focused inputs retain selection and unsaved typing when their incoming default value is unchanged. This is not unconditional draft preservation.</li><li>Both operations honor <code>accepts</code>, <code>persist</code>, and the optional sanitizer hook. HTML is trusted by default.</li></ul>
+  <p class="text-sm text-gray-400">0.8.0 limitation: moving a focused input's ancestor can reset its unsaved value. Keep editing containers in place, or ignore a fully client-managed editor with <code>data-morph-ignore</code>.</p>
 </div>
