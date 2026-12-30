@@ -7,12 +7,12 @@ The bundled `talkdom.js` is the released core source. Public CDN examples are pi
 ```sh
 nvm use
 npm ci
-npm test
 make css-prod
+npm test
 make serve
 ```
 
-Open `http://localhost:3000`. Source fragments under `partials/` and the matching standalone page bodies must stay in sync. API browser categories and details live under `partials/browser/`. Its controller cancels superseded requests, ignores late responses, and restores the selected entry after Back/Forward.
+Open `http://localhost:3000`. Edit the page bodies under `partials/`. Run `make css-prod` to sync the standalone HTML, build Tailwind and stamp the local assets with their content hashes. API browser categories and details live under `partials/browser/`. Its controller cancels superseded requests, ignores late responses, and restores the selected entry after Back/Forward.
 
 Form submissions, event senders, DOM methods, and request loading state use the released core. The form playground echoes its encoded request inside an isolated frame. JSON payloads use a custom method.
 
