@@ -151,17 +151,27 @@
     }
     var copyBtn = event.target.closest('[data-copy-source]');
     if (copyBtn) {
-      var box = copyBtn.closest('details');
+      var box = copyBtn.closest('details, .quick-demo, .install-line');
       var pre = box && box.querySelector('pre');
       if (!pre) return;
+      if (copyBtn.disabled) return;
+      copyBtn.disabled = true;
       var original = copyBtn.textContent;
-      var finish = function () {
-        copyBtn.textContent = 'Copied';
-        setTimeout(function () { if (copyBtn.isConnected) copyBtn.textContent = original; }, 1400);
+      var finish = function (label) {
+        copyBtn.textContent = label;
+        setTimeout(function () {
+          copyBtn.disabled = false;
+          copyBtn.textContent = original;
+        }, 1600);
+      };
+      var selectCode = function () {
+        if (!pre.isConnected) return;
+        window.getSelection().selectAllChildren(pre);
+        finish('Selected');
       };
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(pre.textContent).then(finish, function () {});
-      }
+        navigator.clipboard.writeText(pre.textContent).then(function () { finish('Copied'); }, selectCode);
+      } else selectCode();
       return;
     }
     var button = event.target.closest('[data-category], [data-item]');
@@ -173,6 +183,37 @@
     if (button.hasAttribute('data-category')) loadCategory(root, button);
     else loadItem(root, button);
   });
+  function syncPage() {
+    var current = document.querySelector('#content > div');
+    if (!current) return;
+    var path = current.matches('.manual') ? '/docs.html' :
+      current.matches('.reference') ? '/browser.html' :
+      current.matches('.examples') ? '/examples.html' : '/';
+    var heading = current.querySelector('h1');
+    if (heading) document.title = path === '/' ?
+      'talkDOM - Smalltalk-inspired message passing for the DOM' : heading.textContent + ' - talkDOM';
+    document.querySelectorAll('.topnav a').forEach(function (link) {
+      if (link.getAttribute('href') === path) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    var jump = current.querySelector('[data-jump]');
+    if (jump) jump.value = location.hash || jump.options[0].value;
+    current.querySelectorAll('.toc a').forEach(function (link) {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  document.addEventListener('change', function (event) {
+    if (event.target.matches('select[data-jump]')) location.hash = event.target.value;
+  });
+  document.addEventListener('talkdom:done', function (event) {
+    if (event.target !== document.getElementById('content')) return;
+    event.target.focus({preventScroll:true});
+    document.documentElement.scrollTop = 0;
+  });
+  window.addEventListener('hashchange', syncPage);
+  new MutationObserver(syncPage).observe(document.getElementById('content'), {childList:true});
+  syncPage();
   new MutationObserver(reconcile).observe(document, {childList:true, subtree:true});
   reconcile();
 }());

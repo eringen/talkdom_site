@@ -1,21 +1,13 @@
-<div class="max-w-4xl mx-auto px-6 py-12 space-y-12">
-  <!-- Header & Quick Jump -->
-  <header class="space-y-5">
-    <div class="space-y-2">
-      <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-300">
-        <span>Live Playground</span>
-        <span class="text-amber-400/50">&middot;</span>
-        <span class="font-mono">talkDOM 0.8.0</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold text-gray-100 tracking-tight">Examples</h1>
-      <p class="text-gray-400 max-w-2xl leading-relaxed">Interactive demos running live on this page. Every example shows the receiver contract, alternative patterns you can compare side by side, and copyable source.</p>
-    </div>
-    <nav aria-label="Example categories" class="flex flex-wrap gap-2 pt-1">
-      <a href="#sec-morph" class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-medium text-amber-300 hover:border-amber-400/60 transition-colors">1. DOM Morphing (0.8.0)</a>
-      <a href="#sec-fetching" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">2. Fetching &amp; Swapping</a>
-      <a href="#sec-composition" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">3. Pipes, Parallel &amp; Confirm</a>
-      <a href="#sec-forms-dom" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">4. Forms, DOM &amp; Events</a>
-      <a href="#sec-safety-api" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">5. Safety, State &amp; JS API</a>
+<div class="examples page-width">
+  <header>
+    <h1>Examples</h1>
+    <p class="subhead">Run the demos, inspect the messages and copy the source for talkDOM 0.8.0.</p>
+    <nav aria-label="Example categories" class="jump-links">
+      <a href="#sec-morph">DOM morphing</a>
+      <a href="#sec-fetching">Fetching</a>
+      <a href="#sec-composition">Pipes and chains</a>
+      <a href="#sec-forms-dom">Forms and events</a>
+      <a href="#sec-safety-api">State and JS API</a>
     </nav>
   </header>
 
@@ -25,8 +17,8 @@
   <section id="sec-morph" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
       <div class="flex items-center gap-2.5">
-        <h2 class="text-lg font-semibold text-gray-100">1. DOM Morphing</h2>
-        <span class="rounded-full bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 font-mono text-[11px] text-amber-300">New in 0.8.0</span>
+        <h2 class="text-lg font-semibold text-gray-100">DOM Morphing</h2>
+
       </div>
       <p class="text-sm text-gray-400 mt-0.5">Patch only what changed while keeping matching DOM nodes, active focus, text selection, and <code class="font-mono text-amber-400/90 text-xs">data-morph-ignore</code> widgets intact. Compare <code class="font-mono text-amber-400/90 text-xs">morph-outer</code> (root + children) against <code class="font-mono text-amber-400/90 text-xs">morph</code> (children only).</p>
     </div>
@@ -176,7 +168,7 @@
   <!-- ========================================================= -->
   <section id="sec-fetching" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">2. Fetching &amp; Swapping</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Fetching &amp; Swapping</h2>
       <p class="text-sm text-gray-400 mt-0.5">Fetch HTML or text fragments and decide how each receiver inserts them: <code class="font-mono text-amber-400/90 text-xs">inner</code>, <code class="font-mono text-amber-400/90 text-xs">text</code>, <code class="font-mono text-amber-400/90 text-xs">append</code>, or <code class="font-mono text-amber-400/90 text-xs">outer</code>.</p>
     </div>
 
@@ -319,7 +311,7 @@
   <!-- ========================================================= -->
   <section id="sec-composition" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">3. Pipes, Parallel Chains &amp; Confirm</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Pipes, Parallel Chains &amp; Confirm</h2>
       <p class="text-sm text-gray-400 mt-0.5">Chain dependent steps with <code class="font-mono text-amber-400/90 text-xs">|</code>, run independent messages together with <code class="font-mono text-amber-400/90 text-xs">;</code>, broadcast to shared receiver names, or gate destructive actions with <code class="font-mono text-amber-400/90 text-xs">confirm:</code>.</p>
     </div>
 
@@ -478,7 +470,7 @@
   <!-- ========================================================= -->
   <section id="sec-forms-dom" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">4. Forms, DOM &amp; Events</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Forms, DOM &amp; Events</h2>
       <p class="text-sm text-gray-400 mt-0.5">Serialize forms with CSRF headers, toggle classes, react to non-click DOM events, and inspect live loading and lifecycle events.</p>
     </div>
 
@@ -672,7 +664,7 @@ document.addEventListener("talkdom:error", e =&gt; console.warn("error:", e.deta
   <!-- ========================================================= -->
   <section id="sec-safety-api" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">5. Safety, Persistence &amp; JavaScript API</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Safety, Persistence &amp; JavaScript API</h2>
       <p class="text-sm text-gray-400 mt-0.5">Lock down receiver capabilities with <code class="font-mono text-amber-400/90 text-xs">accepts</code>, save small UI state with <code class="font-mono text-amber-400/90 text-xs">persist</code>, or drive talkDOM programmatically from JS.</p>
     </div>
 

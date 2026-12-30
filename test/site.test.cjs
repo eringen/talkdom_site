@@ -39,7 +39,7 @@ test('landing WebGL canvas survives content navigation',async t=>{
  assert.equal(canvas.style.position,'fixed');
  assert.equal(canvas.style.zIndex,'-1');
  assert.equal(canvas.closest('main#content'),null);
- assert.match(read('index.html'),/<script src="\/animation\.js" defer><\/script>/);
+ assert.match(read('index.html'),/<script src="\/animation\.js\?v=[0-9a-f]{12}" defer><\/script>/);
  assert.match(read('css/input.css'),/body\s*\{\s*isolation:\s*isolate;/);
  assert.match(read('css/input.css'),/#glCanvas\s*\{[^}]*z-index:\s*-1/s);
  e.w.document.querySelector('a[href="/docs.html"]').click();
@@ -279,4 +279,33 @@ test('toggle background wins CSS cascade and morphing is featured first', async 
  for(const cls of ['.border-dashed','.border-amber-400\\/60','.bg-amber-400\\/20']) {
   assert.ok(css.indexOf(cls)>base, cls+' must follow .demo-stage in dist/tailwind.css');
  }
+});
+
+test('homepage sends, resets and copies real markup, including the script tag', async t=>{
+ const {w,button}=setup(t,'index.html'), doc=w.document;
+ const output=doc.querySelector('[receiver="reply"]');
+ button('button','Send message').click();
+ await waitFor(()=>output.textContent==='Hello, DOM!');
+ button('button','Reset').click();
+ await waitFor(()=>output.textContent==='Waiting…');
+ const copied=[];
+ w.navigator.clipboard={writeText:async value=>copied.push(value)};
+ for (const action of doc.querySelectorAll('[data-copy-source]')) action.click();
+ assert.match(copied[0],/sender="reply text: Hello, DOM!"/);
+ assert.match(copied[1],/^<script src="https:.*talkdom@0\.8\.0/);
+});
+
+test('compact navigation and the desktop index point at real sections after a swap', async t=>{
+ const {w}=setup(t,'index.html'), doc=w.document;
+ doc.querySelector('.topnav a[href="/docs.html"]').click();
+ await waitFor(()=>doc.querySelector('select[data-jump]'));
+ const jump=doc.querySelector('[data-jump]');
+ assert.equal(doc.querySelector('.topnav [aria-current]').textContent,'Docs');
+ assert.equal(doc.title,'Documentation - talkDOM');
+ const sections=Array.from(doc.querySelectorAll('.toc a'),a=>a.hash);
+ assert.deepEqual(Array.from(jump.options,o=>o.value).filter(Boolean),sections);
+ for(const hash of sections) assert.ok(doc.querySelector(hash),hash);
+ jump.value='#morphing';
+ jump.dispatchEvent(new w.Event('change',{bubbles:true}));
+ assert.equal(w.location.hash,'#morphing');
 });

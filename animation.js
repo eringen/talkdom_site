@@ -1,4 +1,7 @@
-// Matrix utilities
+(function () {
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (motion.matches) return;
+        // Matrix utilities
         const Mat4 = {
             create: () => new Float32Array([
                 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1
@@ -522,10 +525,7 @@
         // WebGL setup
         const canvas = document.getElementById('glCanvas');
         const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
-        if (!gl) {
-            alert('WebGL 2 not supported');
-            throw new Error('WebGL 2 not supported');
-        }
+        if (!gl) return;
 
         // Shader sources
         const vertexShaderSource = `#version 300 es
@@ -1005,6 +1005,7 @@
         // Keyboard controls
         let currentFormation = 0;
         window.addEventListener('keydown', e => {
+            if (!frame || e.target !== document.body || e.ctrlKey || e.metaKey || e.altKey) return;
             switch(e.key) {
                 case ' ':
                     paused = !paused;
@@ -1156,10 +1157,25 @@
                 gl.drawArrays(gl.POINTS, 0, nodeCount);
             }
 
-            requestAnimationFrame(render);
+            frame = requestAnimationFrame(render);
         }
 
         // Init
         Noise.init();
         createNetworkBuffers(0);
-        render();
+        let frame = 0;
+        function syncAnimation() {
+            const visible = document.querySelector('#content > .start') &&
+                !motion.matches && !document.hidden && window.scrollY < window.innerHeight;
+            if (visible && !frame) frame = requestAnimationFrame(render);
+            if (!visible && frame) {
+                cancelAnimationFrame(frame);
+                frame = 0;
+            }
+        }
+        new MutationObserver(syncAnimation).observe(document.getElementById('content'), {childList:true});
+        document.addEventListener('visibilitychange', syncAnimation);
+        window.addEventListener('scroll', syncAnimation, {passive:true});
+        motion.addEventListener('change', syncAnimation);
+        syncAnimation();
+}());

@@ -4,110 +4,91 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Documentation - talkDOM</title>
-  <link rel="stylesheet" href="/dist/tailwind.css?v=0c816ca3fd86">
+  <link rel="stylesheet" href="/dist/tailwind.css?v=05c287c4a1d6">
   <script src="/talkdom.js?v=0.8.0"></script>
-  <script src="/site.js?v=131862b2257c" defer></script>
+  <script src="/site.js?v=2fa849016700" defer></script>
   <script src="https://nanolytica.org/nanolytica.js" data-site-id="68b0c78b-c1f4-4b51-8b28-4daef0df0481" defer></script>
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col antialiased">
-
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-950/90 backdrop-blur border-b border-gray-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/" class="text-xl tracking-tight">
-          <span class="font-normal">talk</span><span class="font-bold border-b-2 border-amber-400">DOM</span>
-        </a>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-          <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-          <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-          <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub
-            <svg class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
-            </svg>
-          </a>
-        </div>
-        <div class="md:hidden">
-          <input type="checkbox" id="mobile-menu-toggle" class="hidden peer">
-          <label for="mobile-menu-toggle" class="cursor-pointer text-gray-300 hover:text-amber-400 transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </label>
-        </div>
-      </div>
-    </div>
-    <div class="md:hidden max-h-0 overflow-hidden peer-checked:max-h-64 transition-all duration-300 border-t border-gray-800">
-      <div class="px-4 py-4 space-y-3">
-        <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-        <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-        <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-        <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub</a>
-      </div>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="topnav" aria-label="Main">
+    <div class="page-width">
+      <a class="wordmark" aria-label="talkDOM home" href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/">talk<strong>DOM</strong></a>
+      <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html">Docs</a>
+      <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html">API</a>
+      <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html">Examples</a>
+      <a class="repository" href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </nav>
-  <main id="content" receiver="content" class="pt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-  <div class="flex gap-10">
 
-    <!-- Left sidebar: TOC -->
-    <nav class="hidden lg:block w-56 shrink-0">
-      <div class="sticky top-24">
-        <h2 class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-4">On this page</h2>
-        <ul class="space-y-2 text-sm border-l border-gray-800 pl-4">
-          <li><a href="#installation" class="text-gray-500 hover:text-gray-100 transition-colors">Installation</a></li>
-          <li><a href="#core-concepts" class="text-gray-500 hover:text-gray-100 transition-colors">Core Concepts</a></li>
-          <li><a href="#apply-operations" class="text-gray-500 hover:text-gray-100 transition-colors">Apply Operations</a></li>
-          <li><a href="#morphing" class="text-gray-500 hover:text-gray-100 transition-colors">DOM Morphing</a></li>
-          <li><a href="#http-methods" class="text-gray-500 hover:text-gray-100 transition-colors">HTTP Methods</a></li>
-          <li><a href="#message-composition" class="text-gray-500 hover:text-gray-100 transition-colors">Message Composition</a></li>
-          <li><a href="#url-history" class="text-gray-500 hover:text-gray-100 transition-colors">URL History</a></li>
-          <li><a href="#polling" class="text-gray-500 hover:text-gray-100 transition-colors">Polling</a></li>
-          <li><a href="#persistence" class="text-gray-500 hover:text-gray-100 transition-colors">Persistence</a></li>
-          <li><a href="#server-triggers" class="text-gray-500 hover:text-gray-100 transition-colors">Server Triggers</a></li>
-          <li><a href="#request-headers" class="text-gray-500 hover:text-gray-100 transition-colors">Request Headers</a></li>
-          <li><a href="#form-body" class="text-gray-500 hover:text-gray-100 transition-colors">Form Body</a></li>
-          <li><a href="#json-body" class="text-gray-500 hover:text-gray-100 transition-colors">JSON Body</a></li>
-          <li><a href="#loading-state" class="text-gray-500 hover:text-gray-100 transition-colors">Loading State</a></li>
-          <li><a href="#lifecycle-events" class="text-gray-500 hover:text-gray-100 transition-colors">Lifecycle Events</a></li>
-          <li><a href="#programmatic-api" class="text-gray-500 hover:text-gray-100 transition-colors">Programmatic API</a></li>
-          <li><a href="#websocket" class="text-gray-500 hover:text-gray-100 transition-colors">WebSocket Plugin</a></li>
-          <li><a href="#security" class="text-gray-500 hover:text-gray-100 transition-colors">Security</a></li>
-          <li><a href="#browser-support" class="text-gray-500 hover:text-gray-100 transition-colors">Browser Support</a></li>
-        </ul>
-      </div>
-    </nav>
+  <main id="content" receiver="content" tabindex="-1">
+<div class="manual page-width">
+  <nav class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <div>
+    <a href="#installation">Installation</a>
+    <a href="#core-concepts">Core Concepts</a>
+    <a href="#apply-operations">Apply Operations</a>
+    <a href="#morphing">DOM Morphing</a>
+    <a href="#http-methods">HTTP Methods</a>
+    <a href="#message-composition">Message Composition</a>
+    <a href="#url-history">URL History</a>
+    <a href="#polling">Polling</a>
+    <a href="#persistence">Persistence</a>
+    <a href="#server-triggers">Server Triggers</a>
+    <a href="#request-headers">Request Headers</a>
+    <a href="#form-body">Form Body</a>
+    <a href="#json-body">JSON Body</a>
+    <a href="#loading-state">Loading State</a>
+    <a href="#lifecycle-events">Lifecycle Events</a>
+    <a href="#programmatic-api">Programmatic API</a>
+    <a href="#websocket">WebSocket Plugin</a>
+    <a href="#security">Security</a>
+    <a href="#browser-support">Browser Support</a>
+    </div>
+  </nav>
+  <div class="manual-text">
+    <h1>Documentation</h1>
+    <p class="subhead">talkDOM 0.8.0 · December 12, 2026</p>
+    <label class="jump">On this page
+    <select data-jump>
+      <option value="">Jump to a section</option>
+      <option value="#installation">Installation</option>
+      <option value="#core-concepts">Core Concepts</option>
+      <option value="#apply-operations">Apply Operations</option>
+      <option value="#morphing">DOM Morphing</option>
+      <option value="#http-methods">HTTP Methods</option>
+      <option value="#message-composition">Message Composition</option>
+      <option value="#url-history">URL History</option>
+      <option value="#polling">Polling</option>
+      <option value="#persistence">Persistence</option>
+      <option value="#server-triggers">Server Triggers</option>
+      <option value="#request-headers">Request Headers</option>
+      <option value="#form-body">Form Body</option>
+      <option value="#json-body">JSON Body</option>
+      <option value="#loading-state">Loading State</option>
+      <option value="#lifecycle-events">Lifecycle Events</option>
+      <option value="#programmatic-api">Programmatic API</option>
+      <option value="#websocket">WebSocket Plugin</option>
+      <option value="#security">Security</option>
+      <option value="#browser-support">Browser Support</option>
+    </select>
+    </label>
 
-    <!-- Right: main content -->
-    <div class="min-w-0 flex-1 max-w-3xl">
+<!-- Installation -->
+    <section id="installation" class="mb-16 scroll-mt-24">
+      <h2 class="text-2xl font-bold text-gray-100 mb-4">Installation</h2>
 
-      <h1 class="text-4xl font-bold text-gray-100 mb-2">Documentation</h1>
-      <p class="text-gray-400 mb-12">Reference for talkDOM 0.8.0 · Released December 12, 2026.</p>
+      <h3 class="text-lg font-semibold text-gray-100 mb-2">CDN</h3>
+      <p class="text-gray-300 mb-3">Add the script before your closing body tag.</p>
+      <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.8.0/dist/talkdom.min.js"&gt;&lt;/script&gt;</code></pre>
 
-      <!-- Installation -->
-      <section id="installation" class="mb-16 scroll-mt-24">
-        <h2 class="text-2xl font-bold text-gray-100 mb-4">Installation</h2>
-        <p class="text-gray-300 mb-6">Choose whichever method fits your project.</p>
-
-        <h3 class="text-lg font-semibold text-gray-100 mb-2">CDN</h3>
-        <p class="text-gray-300 mb-3">Add a single script tag. No build tools, no configuration.</p>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.8.0/dist/talkdom.min.js"&gt;&lt;/script&gt;</code></pre>
-
-        <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">npm</h3>
-        <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>npm install talkdom@0.8.0</code></pre>
+      <h3 class="text-lg font-semibold text-gray-100 mt-6 mb-2">npm</h3>
+      <pre class="bg-gray-900 border border-gray-700 rounded-lg p-4 font-mono text-sm text-gray-200"><code>npm install talkdom@0.8.0</code></pre>
 
 <p class="text-gray-300 leading-relaxed mb-3">The package contains classic browser scripts that expose <code>window.talkDOM</code>. It does not export a named ES module or Node API. Node 24.15+ is needed for development tooling, not browser usage.</p>
 
-        <p class="text-gray-400 text-sm mt-4">That's it. talkDOM is ready to use.</p>
-      </section>
+    </section>
 
       <!-- Core Concepts -->
       <section id="core-concepts" class="mb-16 scroll-mt-24">
@@ -503,8 +484,12 @@ talkDOM.config.allowServerTriggers = false;</code></pre>
       <section id="browser-support" class="mb-16 scroll-mt-24"><h2 class="text-2xl font-bold text-gray-100 mb-4">Browser Support</h2><p class="text-gray-300 leading-relaxed mb-3">Targets current browsers with native Fetch, Promise, MutationObserver, Map/Set, WeakMap/WeakSet, URL, and DOM Range support. Chromium integration is tested; historical minimum versions are not verified. Internet Explorer is not supported.</p></section>
 
     </div>
-  </div>
 </div>
   </main>
+  <footer class="site-footer page-width">
+    <span>talkDOM 0.8.0 · MIT License</span>
+    <a href="https://eringen.com">eringen.com</a>
+    <a href="https://github.com/eringen/talkdom">GitHub</a>
+  </footer>
 </body>
 </html>

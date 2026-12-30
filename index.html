@@ -5,213 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>talkDOM - Smalltalk-inspired message passing for the DOM</title>
   <meta name="description" content="A lightweight, Smalltalk-inspired DOM manipulation framework. Zero dependencies, message passing syntax, pipes and chains.">
-  <link rel="stylesheet" href="/dist/tailwind.css?v=0c816ca3fd86">
+  <link rel="stylesheet" href="/dist/tailwind.css?v=05c287c4a1d6">
   <script src="/talkdom.js?v=0.8.0"></script>
-  <script src="/site.js?v=131862b2257c" defer></script>
-  <script src="/animation.js" defer></script>
+  <script src="/site.js?v=2fa849016700" defer></script>
+  <script src="/animation.js?v=6f1835eddc4f" defer></script>
   <script src="https://nanolytica.org/nanolytica.js" data-site-id="68b0c78b-c1f4-4b51-8b28-4daef0df0481" defer></script>
 </head>
-<body class="text-gray-100 min-h-screen flex flex-col">
+<body>
   <canvas id="glCanvas" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none"></canvas>
-
-  <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-950/90 backdrop-blur border-b border-gray-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Logo -->
-        <a href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/" class="text-xl tracking-tight">
-          <span class="font-normal">talk</span><span class="font-bold border-b-2 border-amber-400">DOM</span>
-        </a>
-
-        <!-- Desktop Nav -->
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-          <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-          <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-          <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub
-            <svg class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Mobile hamburger -->
-        <div class="md:hidden">
-          <input type="checkbox" id="mobile-menu-toggle" class="hidden peer">
-          <label for="mobile-menu-toggle" class="cursor-pointer text-gray-300 hover:text-amber-400 transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile menu (checkbox hack) -->
-    <div class="md:hidden max-h-0 overflow-hidden peer-checked:max-h-64 transition-all duration-300 border-t border-gray-800">
-      <div class="px-4 py-4 space-y-3">
-        <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-        <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-        <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-        <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub
-          <svg class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
-          </svg>
-        </a>
-      </div>
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="topnav" aria-label="Main">
+    <div class="page-width">
+      <a class="wordmark" aria-label="talkDOM home" href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/">talk<strong>DOM</strong></a>
+      <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html">Docs</a>
+      <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html">API</a>
+      <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html">Examples</a>
+      <a class="repository" href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <main id="content" receiver="content" class="pt-16">
-<!-- Hero Section -->
-<section class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-4xl mx-auto text-center">
-    <h1 class="text-5xl sm:text-7xl font-bold tracking-tight mb-6">
-      <span class="font-light">talk</span><span class="border-b-4 border-amber-400 pb-1">DOM</span>
-    </h1>
-    <p class="text-xl sm:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-      Smalltalk-inspired message passing for the DOM
-    </p>
-    <p class="text-sm text-gray-300 mb-6"><a href="/docs.html#morphing" class="text-amber-400 hover:underline">New in 0.8.0: keyed DOM morphing</a> keeps matching elements and keyboard focus in place. Includes an optional HTML sanitizer hook and tighter server-trigger controls.</p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-         class="inline-block px-8 py-3 bg-amber-400 text-gray-950 font-semibold rounded-lg hover:bg-amber-300 transition-colors text-sm">
-        Get Started
-      </a>
-      <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-         class="inline-block px-8 py-3 border border-gray-700 text-gray-300 font-semibold rounded-lg hover:border-amber-400 hover:text-amber-400 transition-colors text-sm">
-        Browse API
-      </a>
+  <main id="content" receiver="content" tabindex="-1">
+<div class="start page-width">
+  <section class="intro">
+    <div>
+      <h1>Message passing <span>for HTML.</span></h1>
+      <p>Give one element a name and tell another what to send it. talkDOM connects the two with a pair of Smalltalk-inspired HTML attributes.</p>
+      <div class="start-actions">
+        <a class="primary" href="/docs.html#installation">Get started</a>
+        <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html">Try the examples</a>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- Feature Grid -->
-<section class="py-16 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-6xl mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-      <!-- Zero Dependencies -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">Zero Dependencies</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          No npm, no build tools. One script tag and you're ready to go.
-        </p>
+    <div class="quick-demo">
+      <div class="snippet-heading">
+        <h2>Try a message</h2>
+        <button type="button" data-copy-source>Copy HTML</button>
       </div>
+      <pre><code>&lt;<span>button</span>
+  sender=<em>"reply text: Hello, DOM!"</em>&gt;
+  Send message
+&lt;/<span>button</span>&gt;
 
-      <!-- Message Passing -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">Message Passing</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Smalltalk keyword syntax for DOM communication. Elements send and receive messages by name.
-        </p>
+&lt;<span>p</span> receiver=<em>"reply"</em>&gt;Waiting…&lt;/<span>p</span>&gt;</code></pre>
+      <div class="demo-output">
+        <button type="button" sender="reply text: Hello, DOM!">Send message</button>
+        <p receiver="reply" role="status">Waiting…</p>
+        <button type="button" sender="reply text: Waiting…">Reset</button>
       </div>
-
-      <!-- Pipes & Chains -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">Pipes &amp; Chains</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Sequential <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">|</code> and parallel <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">;</code> message composition.
-        </p>
-      </div>
-
-      <!-- Server Triggers -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">Server Triggers</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Drive client-side updates from HTTP response headers. The server can talk back.
-        </p>
-      </div>
-
-      <!-- WebSocket -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">WebSocket</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Optional plugin for real-time server push. Shared connections, auto-reconnect, and <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">ws:</code> syntax.
-        </p>
-      </div>
-
-      <!-- Form & JSON -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">Form Submission</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Send named fields and the clicked button with <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">post:with:</code> or <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">put:with:</code>.
-        </p>
-      </div>
-
-      <!-- Loading State -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">Loading State</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Style a receiver while its requests are pending with <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">talkdom-loading</code>.
-        </p>
-      </div>
-
-      <!-- Extensible -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">Extensible</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Register custom methods at runtime with <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">talkDOM.methods</code>.
-        </p>
-      </div>
-
-      <!-- URL History -->
-      <div class="border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors">
-        <h3 class="text-lg font-semibold text-amber-400 mb-2">URL History</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          <code class="text-gray-300 bg-gray-900 px-1.5 py-0.5 rounded text-xs">push-url</code> keeps the browser history in sync with SPA navigation.
-        </p>
-      </div>
-
     </div>
-  </div>
-</section>
-
-<!-- Quick Start -->
-<section class="py-16 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-3xl mx-auto">
-    <h2 class="text-2xl font-bold text-center mb-8">Quick Start</h2>
-    <div class="bg-gray-900 border border-gray-700 rounded-xl overflow-hidden">
-      <div class="flex items-center px-4 py-2 border-b border-gray-700">
-        <span class="text-xs text-gray-500 font-mono">index.html</span>
+  </section>
+  <section class="start-guide">
+    <h2>Install talkDOM</h2>
+    <div>
+      <p>Add this script to your HTML. It has no dependencies and runs without a build step.</p>
+      <div class="install-line">
+        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/talkdom@0.8.0/dist/talkdom.min.js"&gt;&lt;/script&gt;</code></pre>
+        <button type="button" data-copy-source>Copy script</button>
       </div>
-      <pre class="p-6 overflow-x-auto text-sm leading-relaxed"><code class="text-gray-300">&lt;<span class="text-amber-400">script</span> <span class="text-gray-500">src=</span><span class="text-green-400">"https://cdn.jsdelivr.net/npm/talkdom@0.8.0/dist/talkdom.min.js"</span>&gt;&lt;/<span class="text-amber-400">script</span>&gt;
-
-&lt;<span class="text-amber-400">div</span> <span class="text-gray-500">receiver=</span><span class="text-green-400">"content"</span>&gt;&lt;/<span class="text-amber-400">div</span>&gt;
-&lt;<span class="text-amber-400">button</span> <span class="text-gray-500">sender=</span><span class="text-green-400">"content get: /partials/demos/hello.html apply: inner"</span>&gt;
-  Load
-&lt;/<span class="text-amber-400">button</span>&gt;</code></pre>
+      <a href="/docs.html#installation">Install with npm</a>
     </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="mt-auto border-t border-gray-800 py-8 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-    <span>MIT License</span>
-    <div class="flex items-center gap-6">
-      <a href="https://eringen.com" target="_blank" rel="noopener noreferrer"
-         class="hover:text-amber-400 transition-colors">eringen.com</a>
-      <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-         class="hover:text-amber-400 transition-colors">
-        GitHub
-        <svg class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
-        </svg>
-      </a>
+  </section>
+  <section class="start-guide">
+    <h2>Build with messages</h2>
+    <div class="start-links">
+      <a href="/docs.html#morphing"><strong>Update part of a page</strong><span>Use keyed morphing in 0.8.0 to preserve focus and edits as HTML changes.</span></a>
+      <a href="/docs.html#message-composition"><strong>Combine actions</strong><span>Pipe a response into the next message, run requests in parallel or register a custom method.</span></a>
+      <a href="/docs.html#form-body"><strong>Submit a form</strong><span>Send fields as form data or JSON and show a loading state while you wait.</span></a>
+      <a href="/docs.html#url-history"><strong>Keep navigation in sync</strong><span>Update the address bar and restore content when a visitor uses the back button.</span></a>
+      <a href="/docs.html#server-triggers"><strong>Respond to server events</strong><span>Use a response header to trigger another action, or subscribe with the WebSocket plugin.</span></a>
+      <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"><strong>Browse the API</strong><span>Look up each selector, its arguments and a working example.</span></a>
     </div>
-  </div>
-</footer>
+  </section>
+</div>
   </main>
-
+  <footer class="site-footer page-width">
+    <span>talkDOM 0.8.0 · MIT License</span>
+    <a href="https://eringen.com">eringen.com</a>
+    <a href="https://github.com/eringen/talkdom">GitHub</a>
+  </footer>
 </body>
 </html>

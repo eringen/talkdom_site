@@ -4,64 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>API Browser - talkDOM</title>
-  <link rel="stylesheet" href="/dist/tailwind.css?v=0c816ca3fd86">
+  <link rel="stylesheet" href="/dist/tailwind.css?v=05c287c4a1d6">
   <script src="/talkdom.js?v=0.8.0"></script>
-  <script src="/site.js?v=131862b2257c" defer></script>
+  <script src="/site.js?v=2fa849016700" defer></script>
   <script src="https://nanolytica.org/nanolytica.js" data-site-id="68b0c78b-c1f4-4b51-8b28-4daef0df0481" defer></script>
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col antialiased">
-
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-950/90 backdrop-blur border-b border-gray-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/" class="text-xl tracking-tight">
-          <span class="font-normal">talk</span><span class="font-bold border-b-2 border-amber-400">DOM</span>
-        </a>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-          <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-          <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-          <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub
-            <svg class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
-            </svg>
-          </a>
-        </div>
-        <div class="md:hidden">
-          <input type="checkbox" id="mobile-menu-toggle" class="hidden peer">
-          <label for="mobile-menu-toggle" class="cursor-pointer text-gray-300 hover:text-amber-400 transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </label>
-        </div>
-      </div>
-    </div>
-    <div class="md:hidden max-h-0 overflow-hidden peer-checked:max-h-64 transition-all duration-300 border-t border-gray-800">
-      <div class="px-4 py-4 space-y-3">
-        <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-        <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-        <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-        <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub</a>
-      </div>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="topnav" aria-label="Main">
+    <div class="page-width">
+      <a class="wordmark" aria-label="talkDOM home" href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/">talk<strong>DOM</strong></a>
+      <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html">Docs</a>
+      <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html">API</a>
+      <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html">Examples</a>
+      <a class="repository" href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </nav>
-  <main id="content" receiver="content" class="pt-16">
-<div data-api-browser class="max-w-6xl mx-auto px-6 py-8">
-  <div class="mb-6">
-    <h1 class="text-3xl font-bold text-gray-100">API Browser</h1>
-    <p class="mt-1 text-gray-400">Explore the talkDOM 0.8.0 API like a Smalltalk System Browser</p>
-  </div>
-  <div class="border border-gray-800 rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12" style="min-height:500px">
-    <div class="col-span-1 md:col-span-2 border-r border-gray-800 bg-gray-900/50 overflow-y-auto">
+
+  <main id="content" receiver="content" tabindex="-1">
+<div data-api-browser class="reference page-width">
+  <header>
+    <h1>API Browser</h1>
+    <p class="subhead">Choose a category and a selector to see its syntax and an example.</p>
+  </header>
+  <div class="reference-grid">
+    <div class="categories" role="group" aria-label="Categories">
       <button type="button" data-category="/partials/browser/categories/http-methods.html" aria-pressed="false" class="block w-full text-left px-3 py-2.5 text-sm text-gray-400 hover:text-gray-100 hover:bg-gray-800/50 border-b border-gray-800/50">HTTP Methods</button>
       <button type="button" data-category="/partials/browser/categories/form-json-methods.html" aria-pressed="false" class="block w-full text-left px-3 py-2.5 text-sm text-gray-400 hover:text-gray-100 hover:bg-gray-800/50 border-b border-gray-800/50">Forms</button>
       <button type="button" data-category="/partials/browser/categories/combined-methods.html" aria-pressed="false" class="block w-full text-left px-3 py-2.5 text-sm text-gray-400 hover:text-gray-100 hover:bg-gray-800/50 border-b border-gray-800/50">Combined</button>
@@ -74,14 +41,19 @@
       <button type="button" data-category="/partials/browser/categories/programmatic.html" aria-pressed="false" class="block w-full text-left px-3 py-2.5 text-sm text-gray-400 hover:text-gray-100 hover:bg-gray-800/50 border-b border-gray-800/50">API</button>
       <button type="button" data-category="/partials/browser/categories/websocket.html" aria-pressed="false" class="block w-full text-left px-3 py-2.5 text-sm text-gray-400 hover:text-gray-100 hover:bg-gray-800/50 border-b border-gray-800/50">WebSocket</button>
     </div>
-    <div id="items" data-api-items receiver="items" aria-label="API entries" class="col-span-1 md:col-span-3 border-r border-gray-800 bg-gray-900/30 overflow-y-auto min-h-[500px]">
+    <div id="items" data-api-items receiver="items" role="group" aria-label="API entries">
       <p class="p-4 text-sm text-gray-500">Select a category</p>
     </div>
-    <div id="detail" data-api-detail receiver="detail" aria-label="API reference" class="col-span-1 md:col-span-7 bg-gray-950 overflow-y-auto min-h-[500px]">
+    <div id="detail" data-api-detail receiver="detail" role="region" aria-label="API reference" aria-live="polite">
       <p class="p-6 text-sm text-gray-500">Select an item to view its documentation</p>
     </div>
   </div>
 </div>
   </main>
+  <footer class="site-footer page-width">
+    <span>talkDOM 0.8.0 · MIT License</span>
+    <a href="https://eringen.com">eringen.com</a>
+    <a href="https://github.com/eringen/talkdom">GitHub</a>
+  </footer>
 </body>
 </html>

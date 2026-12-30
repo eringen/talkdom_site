@@ -5,77 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Examples - talkDOM</title>
   <meta name="description" content="Interactive examples and live demos of talkDOM - Smalltalk-inspired message passing for the DOM.">
-  <link rel="stylesheet" href="/dist/tailwind.css?v=0c816ca3fd86">
+  <link rel="stylesheet" href="/dist/tailwind.css?v=05c287c4a1d6">
   <script src="/talkdom.js?v=0.8.0"></script>
-  <script src="/site.js?v=131862b2257c" defer></script>
+  <script src="/site.js?v=2fa849016700" defer></script>
   <script src="https://nanolytica.org/nanolytica.js" data-site-id="68b0c78b-c1f4-4b51-8b28-4daef0df0481" defer></script>
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
-
-  <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-950/90 backdrop-blur border-b border-gray-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/" class="text-xl tracking-tight">
-          <span class="font-normal">talk</span><span class="font-bold border-b-2 border-amber-400">DOM</span>
-        </a>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-          <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-          <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-          <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-             class="text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub
-            <svg class="inline-block w-3.5 h-3.5 ml-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
-            </svg>
-          </a>
-        </div>
-        <div class="md:hidden">
-          <input type="checkbox" id="mobile-menu-toggle" class="hidden peer">
-          <label for="mobile-menu-toggle" class="cursor-pointer text-gray-300 hover:text-amber-400 transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </label>
-        </div>
-      </div>
-    </div>
-    <div class="md:hidden max-h-0 overflow-hidden peer-checked:max-h-64 transition-all duration-300 border-t border-gray-800">
-      <div class="px-4 py-4 space-y-3">
-        <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Docs</a>
-        <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Browser</a>
-        <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">Examples</a>
-        <a href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer"
-           class="block text-gray-300 hover:text-amber-400 transition-colors text-sm font-medium">GitHub</a>
-      </div>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="topnav" aria-label="Main">
+    <div class="page-width">
+      <a class="wordmark" aria-label="talkDOM home" href="/" sender="content get: /partials/home-content.html apply: inner" push-url="/">talk<strong>DOM</strong></a>
+      <a href="/docs.html" sender="content get: /partials/docs-content.html apply: inner" push-url="/docs.html">Docs</a>
+      <a href="/browser.html" sender="content get: /partials/browser-content.html apply: inner" push-url="/browser.html">API</a>
+      <a href="/examples.html" sender="content get: /partials/examples-content.html apply: inner" push-url="/examples.html">Examples</a>
+      <a class="repository" href="https://github.com/eringen/talkdom" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </nav>
 
-  <main id="content" receiver="content" class="pt-16">
-<div class="max-w-4xl mx-auto px-6 py-12 space-y-12">
-  <!-- Header & Quick Jump -->
-  <header class="space-y-5">
-    <div class="space-y-2">
-      <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-300">
-        <span>Live Playground</span>
-        <span class="text-amber-400/50">&middot;</span>
-        <span class="font-mono">talkDOM 0.8.0</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold text-gray-100 tracking-tight">Examples</h1>
-      <p class="text-gray-400 max-w-2xl leading-relaxed">Interactive demos running live on this page. Every example shows the receiver contract, alternative patterns you can compare side by side, and copyable source.</p>
-    </div>
-    <nav aria-label="Example categories" class="flex flex-wrap gap-2 pt-1">
-      <a href="#sec-morph" class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-medium text-amber-300 hover:border-amber-400/60 transition-colors">1. DOM Morphing (0.8.0)</a>
-      <a href="#sec-fetching" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">2. Fetching &amp; Swapping</a>
-      <a href="#sec-composition" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">3. Pipes, Parallel &amp; Confirm</a>
-      <a href="#sec-forms-dom" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">4. Forms, DOM &amp; Events</a>
-      <a href="#sec-safety-api" class="rounded-full border border-gray-800 bg-gray-900/70 px-3.5 py-1.5 text-xs font-medium text-gray-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">5. Safety, State &amp; JS API</a>
+  <main id="content" receiver="content" tabindex="-1">
+<div class="examples page-width">
+  <header>
+    <h1>Examples</h1>
+    <p class="subhead">Run the demos, inspect the messages and copy the source for talkDOM 0.8.0.</p>
+    <nav aria-label="Example categories" class="jump-links">
+      <a href="#sec-morph">DOM morphing</a>
+      <a href="#sec-fetching">Fetching</a>
+      <a href="#sec-composition">Pipes and chains</a>
+      <a href="#sec-forms-dom">Forms and events</a>
+      <a href="#sec-safety-api">State and JS API</a>
     </nav>
   </header>
 
@@ -85,8 +42,8 @@
   <section id="sec-morph" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
       <div class="flex items-center gap-2.5">
-        <h2 class="text-lg font-semibold text-gray-100">1. DOM Morphing</h2>
-        <span class="rounded-full bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 font-mono text-[11px] text-amber-300">New in 0.8.0</span>
+        <h2 class="text-lg font-semibold text-gray-100">DOM Morphing</h2>
+
       </div>
       <p class="text-sm text-gray-400 mt-0.5">Patch only what changed while keeping matching DOM nodes, active focus, text selection, and <code class="font-mono text-amber-400/90 text-xs">data-morph-ignore</code> widgets intact. Compare <code class="font-mono text-amber-400/90 text-xs">morph-outer</code> (root + children) against <code class="font-mono text-amber-400/90 text-xs">morph</code> (children only).</p>
     </div>
@@ -236,7 +193,7 @@
   <!-- ========================================================= -->
   <section id="sec-fetching" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">2. Fetching &amp; Swapping</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Fetching &amp; Swapping</h2>
       <p class="text-sm text-gray-400 mt-0.5">Fetch HTML or text fragments and decide how each receiver inserts them: <code class="font-mono text-amber-400/90 text-xs">inner</code>, <code class="font-mono text-amber-400/90 text-xs">text</code>, <code class="font-mono text-amber-400/90 text-xs">append</code>, or <code class="font-mono text-amber-400/90 text-xs">outer</code>.</p>
     </div>
 
@@ -379,7 +336,7 @@
   <!-- ========================================================= -->
   <section id="sec-composition" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">3. Pipes, Parallel Chains &amp; Confirm</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Pipes, Parallel Chains &amp; Confirm</h2>
       <p class="text-sm text-gray-400 mt-0.5">Chain dependent steps with <code class="font-mono text-amber-400/90 text-xs">|</code>, run independent messages together with <code class="font-mono text-amber-400/90 text-xs">;</code>, broadcast to shared receiver names, or gate destructive actions with <code class="font-mono text-amber-400/90 text-xs">confirm:</code>.</p>
     </div>
 
@@ -538,7 +495,7 @@
   <!-- ========================================================= -->
   <section id="sec-forms-dom" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">4. Forms, DOM &amp; Events</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Forms, DOM &amp; Events</h2>
       <p class="text-sm text-gray-400 mt-0.5">Serialize forms with CSRF headers, toggle classes, react to non-click DOM events, and inspect live loading and lifecycle events.</p>
     </div>
 
@@ -732,7 +689,7 @@ document.addEventListener("talkdom:error", e =&gt; console.warn("error:", e.deta
   <!-- ========================================================= -->
   <section id="sec-safety-api" class="space-y-6 scroll-mt-24">
     <div class="border-b border-gray-800 pb-3">
-      <h2 class="text-lg font-semibold text-gray-100">5. Safety, Persistence &amp; JavaScript API</h2>
+      <h2 class="text-lg font-semibold text-gray-100">Safety, Persistence &amp; JavaScript API</h2>
       <p class="text-sm text-gray-400 mt-0.5">Lock down receiver capabilities with <code class="font-mono text-amber-400/90 text-xs">accepts</code>, save small UI state with <code class="font-mono text-amber-400/90 text-xs">persist</code>, or drive talkDOM programmatically from JS.</p>
     </div>
 
@@ -901,6 +858,10 @@ await talkDOM.deliver(notice, "text:", [userProvidedValue]);</pre>
   </section>
 </div>
   </main>
-
+  <footer class="site-footer page-width">
+    <span>talkDOM 0.8.0 · MIT License</span>
+    <a href="https://eringen.com">eringen.com</a>
+    <a href="https://github.com/eringen/talkdom">GitHub</a>
+  </footer>
 </body>
 </html>
